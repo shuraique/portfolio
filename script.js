@@ -1,244 +1,345 @@
-// Typing role rotator
-const roles = [
-  "Software & Full-Stack Developer",
-  "Explainable AI & ML Builder",
-  "E-Commerce Automation Engineer",
-  "Applied Security Developer"
-];
-const typedEl = document.getElementById("typedRole");
-let rIdx = 0, cIdx = roles[0].length, deleting = true;
+(() => {
+  'use strict';
 
-function typeLoop() {
-  const current = roles[rIdx];
-  if (deleting) {
-    cIdx--;
-    typedEl.textContent = current.slice(0, cIdx);
-    if (cIdx <= 0) {
-      deleting = false;
-      rIdx = (rIdx + 1) % roles.length;
-      return setTimeout(typeLoop, 320);
-    }
-    setTimeout(typeLoop, 30);
-  } else {
-    cIdx++;
-    typedEl.textContent = current.slice(0, cIdx);
-    if (cIdx >= current.length) {
-      deleting = true;
-      return setTimeout(typeLoop, 2200);
-    }
-    setTimeout(typeLoop, 52);
-  }
-}
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setTimeout(typeLoop, 1800);
-}
+  const COLORS = ['#ff2e2e', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#a855f7'];
 
-// Mobile nav toggle
-const navToggle = document.getElementById("navToggle");
-const navLinks = document.getElementById("navLinks");
-navToggle?.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  navToggle.setAttribute("aria-expanded", String(open));
-});
-navLinks?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  navToggle.setAttribute("aria-expanded", "false");
-}));
+  // 1. PRELOADER RADIATING CURSOR SPRITES + WIREFRAME BUILD
+  const preloader = document.getElementById('preloader');
+  const pCanvas = document.getElementById('preloader-canvas');
+  let preloaderRunning = true;
 
-// Scroll reveal
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-// Project filters
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projCards = document.querySelectorAll(".proj-card");
-filterBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const f = btn.dataset.filter;
-    projCards.forEach(card => {
-      const cats = card.dataset.cat.split(" ");
-      card.classList.toggle("hidden", f !== "all" && !cats.includes(f));
-    });
-  });
-});
-
-// Case Study Modal Data
-const PROJECTS = {
-  retinaxai: {
-    tag: "FINAL YEAR MAJOR PROJECT · 2026",
-    title: "RetinaXAI — Explainable DR & DME Screening",
-    img: "assets/poster-retinaxai.jpg",
-    desc: "Multi-task deep learning platform simultaneously classifying 5-grade Diabetic Retinopathy (DR) severity and binary Diabetic Macular Edema (DME) from retinal fundus photographs.",
-    points: [
-      "Shared EfficientNet-B3 backbone trained in PyTorch/timm on 1,548 IDRiD fundus images (1,053 train / 186 val / 309 unseen test).",
-      "DME Detection: 0.9244 ROC-AUC, 85.76% accuracy, 0.8706 F1, 89.16% precision.",
-      "DR Grading: 0.6452 QWK, 88.02% referable DR (≥ Grade 2) & 93.75% sight-threatening DR (≥ Grade 3) referral sensitivity.",
-      "Grad-CAM heatmaps, lesion bounding-box localization, non-retinal input gatekeeper (R/B ≥ 1.35), and 6-language clinical UI including RTL Arabic & Urdu.",
-      "100% implemented with 6/6 end-to-end test cases passing."
-    ],
-    tags: ["PyTorch", "timm", "EfficientNet-B3", "Grad-CAM", "OpenCV", "Streamlit", "IDRiD"],
-    actions: [{ label: "View GitHub Repo ↗", url: "https://github.com/shuraique/RetinaXAI", primary: true }]
-  },
-  creamish: {
-    tag: "LIVE COMMERCIAL E-COMMERCE · 2026",
-    title: "Creamish Glow — Luxury Skincare Storefront",
-    img: "assets/poster-creamish.jpg",
-    desc: "End-to-end production skincare e-commerce platform engineered as a Freelance Full-Stack Developer with complete payment, shipping, and admin automation.",
-    points: [
-      "Responsive storefront with dedicated product detail pages, cart, checkout, and order tracking.",
-      "Integrated Razorpay payment gateway with checkout & transaction verification workflows.",
-      "Automated Shiprocket fulfillment with automatic shipping-label generation delivered directly to store admin.",
-      "Automated order-confirmation emails sent to both customers and admin via Nodemailer + PDFKit/QR support.",
-      "Production source code and credentials are kept private; public showcase repo available on GitHub."
-    ],
-    tags: ["HTML5", "CSS3", "Tailwind CSS", "Node.js", "Razorpay", "Shiprocket", "Nodemailer"],
-    actions: [
-      { label: "Visit creamishglow.com ↗", url: "https://creamishglow.com/", primary: true },
-      { label: "Showcase Repo ↗", url: "https://github.com/shuraique/creamish-glow", primary: false }
-    ]
-  },
-  koreanglow: {
-    tag: "LIVE COMMERCIAL E-COMMERCE · 2025",
-    title: "KoreanGlow Beauty — Live E-Commerce Store",
-    img: "assets/poster-koreanglow.jpg",
-    desc: "Live commercial beauty storefront built and deployed end-to-end with integrated payment processing, courier logistics, and automated order communications.",
-    points: [
-      "Complete customer journey from product browsing and cart to checkout and order confirmation.",
-      "Razorpay payment gateway integration for secure digital transactions.",
-      "Shiprocket API integration with automatic admin shipping-label generation.",
-      "Automated customer & admin email notifications for every order event.",
-      "Showcase repo documents architecture safely with zero private credentials exposed."
-    ],
-    tags: ["HTML5", "CSS3", "Tailwind CSS", "Node.js", "Razorpay", "Shiprocket"],
-    actions: [
-      { label: "Visit koreanglowbeauty.in ↗", url: "https://koreanglowbeauty.in/", primary: true },
-      { label: "Showcase Repo ↗", url: "https://github.com/shuraique/koreanglow-beauty", primary: false }
-    ]
-  },
-  ilms: {
-    tag: "FULL-STACK WEB APPLICATION · 2025",
-    title: "ILMS — Integrated Library Management System",
-    img: "assets/poster-ilms.jpg",
-    desc: "Full-stack library operations platform featuring separate dashboards for Members, Librarians, and Administrators over a clean REST JSON API.",
-    points: [
-      "100 auto-seeded demo books with multi-field search across title, author, category, and ISBN.",
-      "7-day loan issuing/returns, FIFO reservation queues with hold notifications, and automated INR 5/day overdue fines.",
-      "Cookie-based sessions, CORS origin allow-listing, Gunicorn WSGI config, and Pytest test coverage.",
-      "Dedicated operational desks at /librarian and /admin for catalog and active-record management."
-    ],
-    tags: ["Python", "Flask", "SQLite", "Vite", "Gunicorn", "Pytest", "REST API"],
-    actions: [{ label: "View GitHub Repo ↗", url: "https://github.com/shuraique/ilms", primary: true }]
-  },
-  facevault: {
-    tag: "APPLIED SECURITY · SOLO BUILD · 2026",
-    title: "Face Vault — Biometric Digital Vault",
-    img: "assets/poster-face-vault.jpg",
-    desc: "Privacy-first local utility designed to secure and encrypt sensitive files and folders behind OpenCV SFace facial verification.",
-    points: [
-      "Supports face enrollment, in-place file/folder encryption, and local face-verified unlock on Windows.",
-      "Accessible, keyboard-operable landing UI with reduced-motion support and lightweight canvas effects.",
-      "Includes a Groq-powered Ask Q&A assistant answering questions over retrieved document snippets."
-    ],
-    tags: ["Python", "OpenCV SFace", "Streamlit", "HTML/CSS/JS", "Groq API"],
-    actions: [{ label: "View GitHub Repo ↗", url: "https://github.com/shuraique/face-vault", primary: true }]
-  }
-};
-
-const modal = document.getElementById("projectModal");
-function openModal(id) {
-  const p = PROJECTS[id];
-  if (!p) return;
-  document.getElementById("modalImg").src = p.img;
-  document.getElementById("modalImg").alt = p.title;
-  document.getElementById("modalTag").textContent = p.tag;
-  document.getElementById("modalTitle").textContent = p.title;
-  document.getElementById("modalDesc").textContent = p.desc;
-  document.getElementById("modalPoints").innerHTML = p.points.map(x => `<li>${x}</li>`).join("");
-  document.getElementById("modalTags").innerHTML = p.tags.map(x => `<span>${x}</span>`).join("");
-  document.getElementById("modalActions").innerHTML = p.actions
-    .map(a => `<a class="btn ${a.primary ? 'btn-primary' : 'btn-outline'}" href="${a.url}" target="_blank" rel="noopener">${a.label}</a>`)
-    .join("");
-  modal.hidden = false;
-  document.body.style.overflow = "hidden";
-}
-function closeModal() {
-  modal.hidden = true;
-  document.body.style.overflow = "";
-}
-projCards.forEach(c => {
-  c.addEventListener("click", () => openModal(c.dataset.id));
-  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(c.dataset.id); } });
-});
-document.getElementById("modalClose").addEventListener("click", closeModal);
-document.getElementById("modalCloseBg").addEventListener("click", closeModal);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-
-// Copy Email button
-const copyBtn = document.getElementById("copyEmailBtn");
-copyBtn?.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText("shuraiqak2005@gmail.com");
-    copyBtn.textContent = "✓ Copied: shuraiqak2005@gmail.com";
-    setTimeout(() => copyBtn.textContent = "Copy Email: shuraiqak2005@gmail.com", 2200);
-  } catch {
-    window.location.href = "mailto:shuraiqak2005@gmail.com";
-  }
-});
-
-// Subtle constellation canvas background
-const canvas = document.getElementById("bg-canvas");
-if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const ctx = canvas.getContext("2d");
-  let w, h, pts;
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    const count = Math.min(58, Math.floor((w * h) / 26000));
-    pts = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      r: Math.random() * 1.4 + 0.6
+  if (pCanvas) {
+    const ctx = pCanvas.getContext('2d');
+    const size = 220;
+    pCanvas.width = size * 2;
+    pCanvas.height = size * 2;
+    ctx.scale(2, 2);
+    const sprites = Array.from({ length: 14 }, (_, i) => ({
+      angle: (Math.PI * 2 * i) / 14,
+      dist: 62 + (i % 3) * 14,
+      speed: 0.032 + (i % 4) * 0.006,
+      color: COLORS[i % COLORS.length],
     }));
+    const drawPreloader = () => {
+      if (!preloaderRunning) return;
+      ctx.clearRect(0, 0, size, size);
+      sprites.forEach((s) => {
+        s.angle += s.speed;
+        const x = size / 2 + Math.cos(s.angle) * s.dist;
+        const y = size / 2 + Math.sin(s.angle) * s.dist;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(s.angle + Math.PI / 2);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -6);
+        ctx.lineTo(4.5, 5);
+        ctx.lineTo(0, 2.5);
+        ctx.lineTo(-4.5, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(drawPreloader);
+    };
+    drawPreloader();
   }
-  resize();
-  window.addEventListener("resize", resize);
-  let raf;
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      ctx.fillStyle = "rgba(56,189,248,0.45)";
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-      for (let j = i + 1; j < pts.length; j++) {
-        const q = pts[j];
-        const d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 130) {
-          ctx.strokeStyle = `rgba(56,189,248,${(1 - d / 130) * 0.14})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.stroke();
-        }
-      }
-    }
-    raf = requestAnimationFrame(draw);
-  }
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(raf); else draw();
+
+  window.addEventListener('load', () => {
+    document.body.classList.add('wireframing');
+    setTimeout(() => {
+      if (preloader) preloader.classList.add('done');
+      preloaderRunning = false;
+      spawnSwarmBurst(18);
+      setTimeout(() => document.body.classList.remove('wireframing'), 650);
+    }, 850);
   });
-  draw();
-}
+
+  // Safety fallback in case load event fires slowly
+  setTimeout(() => {
+    if (preloader && !preloader.classList.contains('done')) {
+      preloader.classList.add('done');
+      preloaderRunning = false;
+      document.body.classList.remove('wireframing');
+    }
+  }, 2200);
+
+  // 2. FLOATING CURSOR-SPRITE SWARM OVERLAY
+  const sCanvas = document.getElementById('swarm-canvas');
+  let sCtx = null;
+  let particles = [];
+  const resizeSwarm = () => {
+    if (!sCanvas) return;
+    sCanvas.width = window.innerWidth;
+    sCanvas.height = window.innerHeight;
+    sCtx = sCanvas.getContext('2d');
+  };
+  resizeSwarm();
+  window.addEventListener('resize', resizeSwarm);
+
+  function spawnSwarmBurst(count = 10, targetY = null) {
+    if (!sCanvas) return;
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * window.innerWidth;
+      const y = targetY !== null ? targetY + (Math.random() - 0.5) * 180 : Math.random() * window.innerHeight;
+      particles.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 6.5,
+        vy: (Math.random() - 0.5) * 5.0,
+        rot: Math.random() * Math.PI * 2,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.012,
+        color: COLORS[i % COLORS.length],
+        size: 6 + Math.random() * 4,
+      });
+    }
+  }
+
+  const animateSwarm = () => {
+    if (sCtx && particles.length > 0) {
+      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.rot += 0.06;
+        p.life -= p.decay;
+        sCtx.save();
+        sCtx.globalAlpha = Math.max(0, p.life);
+        sCtx.translate(p.x, p.y);
+        sCtx.rotate(p.rot);
+        sCtx.fillStyle = p.color;
+        sCtx.beginPath();
+        sCtx.moveTo(0, -p.size);
+        sCtx.lineTo(p.size * 0.65, p.size * 0.75);
+        sCtx.lineTo(0, p.size * 0.35);
+        sCtx.lineTo(-p.size * 0.65, p.size * 0.75);
+        sCtx.closePath();
+        sCtx.fill();
+        sCtx.restore();
+      });
+    } else if (sCtx) {
+      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+    }
+    requestAnimationFrame(animateSwarm);
+  };
+  animateSwarm();
+
+  // 3. SMOOTH HERO SCROLL-FOLD ANIMATION (3D perspective tuck + parallax split!)
+  const heroStage = document.getElementById('heroStage');
+  const heroSubject = document.getElementById('heroSubject');
+  const heroWord = document.getElementById('heroWord');
+  const heroLeft = document.getElementById('heroLeft');
+  const heroRight = document.getElementById('heroRight');
+  const scrollCue = document.getElementById('scrollCue');
+
+  let ticking = false;
+  const applyHeroFold = () => {
+    ticking = false;
+    if (!heroStage || !heroSubject) return;
+    const vh = window.innerHeight || 800;
+    const p = Math.min(1, Math.max(0, window.scrollY / (vh * 0.92)));
+    const isDesktop = window.innerWidth > 1024;
+
+    if (isDesktop) {
+      // Smooth confident full-body portrait folds inward cleanly on scroll
+      const rotX = p * 18;
+      const scale = 1 - p * 0.16;
+      const yMove = p * 74;
+      heroSubject.style.transform = `perspective(1200px) translateY(${yMove}px) rotateX(${rotX}deg) scale(${scale})`;
+      heroSubject.style.opacity = `${1 - p * 0.65}`;
+
+      if (heroWord) {
+        heroWord.style.transform = `translateX(-50%) translateY(${p * 110}px) scale(${1 - p * 0.1})`;
+        heroWord.style.opacity = `${1 - p * 0.85}`;
+      }
+      if (heroLeft) {
+        heroLeft.style.transform = `translateX(${-p * 42}px) translateY(${-p * 26}px)`;
+        heroLeft.style.opacity = `${1 - p * 0.88}`;
+      }
+      if (heroRight) {
+        heroRight.style.transform = `translateX(${p * 42}px) translateY(${-p * 26}px)`;
+        heroRight.style.opacity = `${1 - p * 0.88}`;
+      }
+    } else {
+      heroSubject.style.transform = `scale(${1 - p * 0.08}) translateY(${p * 28}px)`;
+      heroSubject.style.opacity = `${1 - p * 0.5}`;
+    }
+
+    if (scrollCue) scrollCue.style.opacity = p > 0.08 ? '0' : '1';
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(applyHeroFold);
+    }
+  }, { passive: true });
+  applyHeroFold();
+
+  // 4. STICKY PILL NAVBAR ACTIVE SECTION
+  const navLinks = Array.from(document.querySelectorAll('.pill-link'));
+  const sections = ['home', 'about', 'work', 'stack', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const navObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((l) => l.classList.toggle('active', l.dataset.sec === id));
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -45% 0px', threshold: 0.01 }
+  );
+  sections.forEach((s) => navObs.observe(s));
+
+  // 5. WIREFRAME REVEAL + MINI CURSOR BURST ON SCROLL
+  const revealEls = document.querySelectorAll('.wf-reveal');
+  const revObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !entry.target.classList.contains('in')) {
+          const el = entry.target;
+          el.classList.add('wf-trace');
+          const rect = el.getBoundingClientRect();
+          if (Math.random() < 0.55) spawnSwarmBurst(4, Math.max(40, Math.min(window.innerHeight - 40, rect.top)));
+          setTimeout(() => {
+            el.classList.add('in');
+            el.classList.remove('wf-trace');
+          }, 90);
+          revObs.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.14 }
+  );
+  revealEls.forEach((el) => revObs.observe(el));
+
+  // 6. ANIMATED KPI COUNTER (93.75%)
+  const countEl = document.getElementById('countStat');
+  if (countEl) {
+    let counted = false;
+    const cObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        const target = 93.75;
+        const start = 62.0;
+        const dur = 1200;
+        const t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          countEl.textContent = (start + (target - start) * eased).toFixed(2);
+          if (t < 1) requestAnimationFrame(step);
+          else countEl.textContent = '93.75';
+        };
+        requestAnimationFrame(step);
+      }
+    }, { threshold: 0.4 });
+    cObs.observe(countEl);
+  }
+
+  // 7. 3D MULTICOLORED CURSOR-PARTICLE SPHERE (CONTACT SECTION)
+  const spCanvas = document.getElementById('sphere-canvas');
+  if (spCanvas) {
+    const ctx = spCanvas.getContext('2d');
+    const W = spCanvas.width;
+    const H = spCanvas.height;
+    const cx = W / 2;
+    const cy = H / 2;
+    const R = 162;
+    const N = 84;
+    const pts = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2;
+      const rad = Math.sqrt(1 - y * y);
+      const theta = golden * i;
+      pts.push({
+        x: Math.cos(theta) * rad,
+        y,
+        z: Math.sin(theta) * rad,
+        color: COLORS[i % COLORS.length],
+        size: 4.5 + (i % 4) * 1.4,
+      });
+    }
+    let rotY = 0;
+    let rotX = 0.28;
+    let targetX = 0.28;
+    spCanvas.addEventListener('mousemove', (e) => {
+      const rect = spCanvas.getBoundingClientRect();
+      targetX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.9;
+    });
+    const drawSphere = () => {
+      ctx.clearRect(0, 0, W, H);
+      // Faint core crimson aura
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, R + 36);
+      g.addColorStop(0, 'rgba(255,46,46,0.22)');
+      g.addColorStop(0.65, 'rgba(220,38,38,0.06)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R + 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      rotY += 0.008;
+      rotX += (targetX - rotX) * 0.04;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const projected = pts.map((p) => {
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.x * sinY + p.z * cosY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+        const scale = 420 / (420 - z2 * R);
+        return { sx: cx + x1 * R * scale, sy: cy + y2 * R * scale, z: z2, scale, color: p.color, size: p.size };
+      }).sort((a, b) => a.z - b.z);
+
+      projected.forEach((p) => {
+        const alpha = 0.25 + (p.z + 1) * 0.375;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.sx, p.sy);
+        ctx.rotate(Math.atan2(p.sy - cy, p.sx - cx) + Math.PI / 2);
+        ctx.fillStyle = p.color;
+        const sz = p.size * p.scale;
+        ctx.beginPath();
+        ctx.moveTo(0, -sz);
+        ctx.lineTo(sz * 0.65, sz * 0.72);
+        ctx.lineTo(0, sz * 0.35);
+        ctx.lineTo(-sz * 0.65, sz * 0.72);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(drawSphere);
+    };
+    drawSphere();
+  }
+
+  // 8. COPY EMAIL BUTTON
+  const copyBtn = document.getElementById('copyEmail');
+  const copyTag = document.getElementById('copyTag');
+  if (copyBtn && copyTag) {
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.dataset.email || 'shuraiqak2005@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          copyTag.textContent = 'Copied!';
+          setTimeout(() => (copyTag.textContent = 'Copy'), 1800);
+        }).catch(() => {
+          window.location.href = `mailto:${email}`;
+        });
+      } else {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+})();
