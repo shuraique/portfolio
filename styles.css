@@ -267,7 +267,7 @@ img { display: block; max-width: 100%; }
 /* LEFT COLUMN — BREATHING ROOM, LUXURY MAGAZINE TYPOGRAPHY */
 .hero-copy {
   align-self: center;
-  padding-bottom: 6vh;
+  padding-bottom: 10vh;
   max-width: 590px;
   will-change: transform, opacity;
   z-index: 7;
@@ -447,21 +447,22 @@ img { display: block; max-width: 100%; }
 
 .pose-badge {
   position: absolute;
-  left: -20px;
-  bottom: 22%;
+  left: -36px;
+  bottom: 36%;
   z-index: 8;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(18, 15, 12, 0.82);
+  background: rgba(18, 15, 12, 0.84);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-gold);
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.16em;
   color: var(--gold-soft);
+  white-space: nowrap;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 .pb-dot {
@@ -475,8 +476,8 @@ img { display: block; max-width: 100%; }
 /* LAYER 3 (IN FRONT OF LOWER SUBJECT): HOLLOW INTERLEAVED FOREGROUND TEXT */
 .hero-word-front {
   position: absolute;
-  bottom: 3.5%;
-  right: -2%;
+  bottom: 4.5%;
+  right: 3.5%;
   z-index: 6;
   pointer-events: none;
   user-select: none;
@@ -486,34 +487,34 @@ img { display: block; max-width: 100%; }
 .hero-word-front span {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(64px, 10.5vw, 154px);
+  font-size: clamp(54px, 8.2vw, 122px);
   line-height: 0.86;
   letter-spacing: -0.02em;
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(245, 215, 155, 0.42);
-  text-shadow: 0 0 40px rgba(230, 169, 82, 0.12);
+  -webkit-text-stroke: 1.2px rgba(245, 215, 155, 0.44);
+  text-shadow: 0 0 40px rgba(230, 169, 82, 0.14);
 }
 
 .scroll-cue {
   position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 24px;
+  left: 4.5%;
+  transform: none;
   z-index: 12;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 7px;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.26em;
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
   color: var(--muted);
   transition: opacity 0.3s ease;
 }
 .scroll-line {
-  width: 1px;
-  height: 22px;
-  background: linear-gradient(to bottom, var(--gold), transparent);
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
 }
 
 /* MARQUEE */
@@ -1153,31 +1154,57 @@ img { display: block; max-width: 100%; }
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
-  .hero { height: 190vh; }
+  .hero { height: 185vh; }
+  .hero-stage { padding-top: 68px; align-items: stretch; }
   .hero-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 38vh) auto;
     align-content: space-between;
-    padding-top: 78px;
-    gap: 12px;
+    padding-top: 8px;
+    padding-bottom: 18px;
+    gap: 6px;
   }
   .hero-copy {
     order: 2;
     text-align: center;
     align-self: end;
-    max-width: 560px;
+    max-width: 520px;
     margin: 0 auto;
-    padding-bottom: 36px;
+    padding-bottom: 6px;
   }
-  .hero-desc { margin-left: auto; margin-right: auto; }
-  .hero-actions, .hero-metrics { justify-content: center; margin-left: auto; margin-right: auto; }
+  .avail-pill { font-size: 9px; padding: 5px 11px; letter-spacing: 0.1em; }
+  .hero-headline { margin-top: 10px; font-size: clamp(32px, 8.8vw, 48px); line-height: 0.96; }
+  .hero-desc { margin: 10px auto 0; font-size: 13px; line-height: 1.48; max-width: 340px; }
+  .hero-actions { margin-top: 14px; justify-content: center; gap: 8px; }
+  .btn-gold, .btn-line { padding: 10px 18px; font-size: 12.5px; }
+  .hero-metrics {
+    margin: 14px auto 0;
+    padding-top: 12px;
+    gap: 16px;
+    justify-content: center;
+    max-width: 320px;
+  }
+  .hm strong { font-size: 26px; }
+  .hm span { font-size: 9px; margin-top: 3px; }
+  .hm-sep { height: 26px; }
   .hero-subject-col {
     order: 1;
-    height: 44vh;
-    margin-top: 12px;
+    height: 38vh;
+    margin-top: 2px;
   }
-  .pose-badge { left: 50%; transform: translateX(-50%); bottom: 6%; }
+  .pose-badge {
+    left: auto;
+    right: 6px;
+    bottom: 8%;
+    transform: none;
+    font-size: 8.5px;
+    padding: 5px 9px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
   .hero-word-front { display: none; }
-  .hero-word-back { top: 10%; }
+  .hero-word-back { top: 11%; }
+  .hero-word-back span { font-size: clamp(46px, 15.2vw, 110px); }
   .about-grid, .results-grid, .manifesto-grid, .contact-grid { grid-template-columns: 1fr; }
   .pillars-grid, .toolkit-grid { grid-template-columns: 1fr 1fr; }
   .work-header { flex-direction: column; align-items: flex-start; }

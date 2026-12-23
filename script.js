@@ -163,22 +163,36 @@
         heroWordBack.style.opacity = `${1 - exitT * 0.85}`;
       }
       if (heroWordFront) {
-        // Hollow foreground word glides left across lower suit legs!
-        heroWordFront.style.transform = `translateX(${-p * 110}px)`;
+        // Hollow foreground word glides gently left without colliding with scroll cue
+        heroWordFront.style.transform = `translateX(${-p * 68}px)`;
         heroWordFront.style.opacity = `${1 - exitT * 0.9}`;
       }
       heroSubject.style.transform = `perspective(1200px) translateY(${exitT * 36}px) scale(${1 + foldT * 0.025 - exitT * 0.06})`;
       heroSubject.style.opacity = `${1 - exitT * 0.72}`;
       if (heroCopy) {
-        heroCopy.style.transform = `translateY(${-p * 26 - exitT * 18}px)`;
+        heroCopy.style.transform = `translateY(${-p * 22 - exitT * 16}px)`;
         heroCopy.style.opacity = `${1 - exitT * 0.88}`;
       }
       if (heroGlow) {
         heroGlow.style.opacity = `${1 - exitT * 0.45}`;
       }
     } else {
-      heroSubject.style.transform = `scale(${1 + foldT * 0.02 - exitT * 0.04}) translateY(${exitT * 20}px)`;
-      heroSubject.style.opacity = `${1 - exitT * 0.55}`;
+      // Reset desktop inline transforms cleanly (fixes desktop->mobile resize bug)
+      if (heroWordBack) {
+        heroWordBack.style.transform = 'translateX(-50%)';
+        heroWordBack.style.opacity = `${1 - exitT * 0.75}`;
+      }
+      if (heroWordFront) {
+        heroWordFront.style.transform = '';
+        heroWordFront.style.opacity = '';
+      }
+      if (heroCopy) {
+        heroCopy.style.transform = '';
+        heroCopy.style.opacity = `${1 - exitT * 0.55}`;
+      }
+      if (heroGlow) heroGlow.style.opacity = '';
+      heroSubject.style.transform = `scale(${1 + foldT * 0.02 - exitT * 0.04})`;
+      heroSubject.style.opacity = `${1 - exitT * 0.5}`;
     }
 
     if (scrollCue && scrollCueTxt) {
@@ -193,6 +207,7 @@
       requestAnimationFrame(applyHeroScroll);
     }
   }, { passive: true });
+  window.addEventListener('resize', applyHeroScroll);
   applyHeroScroll();
 
   // 4. ACTIVE PILL NAVBAR
