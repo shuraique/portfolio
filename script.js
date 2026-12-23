@@ -128,48 +128,71 @@
   };
   animateSwarm();
 
-  // 3. SMOOTH HERO SCROLL-FOLD ANIMATION (3D perspective tuck + parallax split!)
+  // 3. PINNED SCROLL-SCRUBBED ARMS-FOLD MORPH + DEPTH PARALLAX
+  const heroSec = document.getElementById('home');
   const heroStage = document.getElementById('heroStage');
   const heroSubject = document.getElementById('heroSubject');
+  const poseStand = document.getElementById('poseStand');
+  const poseFold = document.getElementById('poseFold');
   const heroWord = document.getElementById('heroWord');
   const heroLeft = document.getElementById('heroLeft');
   const heroRight = document.getElementById('heroRight');
   const scrollCue = document.getElementById('scrollCue');
 
+  const smoothstep = (edge0, edge1, x) => {
+    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  };
+
   let ticking = false;
   const applyHeroFold = () => {
     ticking = false;
-    if (!heroStage || !heroSubject) return;
-    const vh = window.innerHeight || 800;
-    const p = Math.min(1, Math.max(0, window.scrollY / (vh * 0.92)));
-    const isDesktop = window.innerWidth > 1024;
+    if (!heroSec || !heroStage || !heroSubject) return;
+    const totalScroll = Math.max(1, heroSec.offsetHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / totalScroll));
 
-    if (isDesktop) {
-      // Smooth confident full-body portrait folds inward cleanly on scroll
-      const rotX = p * 18;
-      const scale = 1 - p * 0.16;
-      const yMove = p * 74;
-      heroSubject.style.transform = `perspective(1200px) translateY(${yMove}px) rotateX(${rotX}deg) scale(${scale})`;
-      heroSubject.style.opacity = `${1 - p * 0.65}`;
+    // Phase 1 (0% -> 14%): Confident standing hero
+    // Phase 2 (14% -> 56%): Silky smooth STANDING -> ARMS FOLDED morph!
+    const foldT = smoothstep(0.14, 0.56, p);
+    // Phase 3 (80% -> 100%): Graceful depth tuck into About section
+    const exitT = smoothstep(0.80, 1.0, p);
 
-      if (heroWord) {
-        heroWord.style.transform = `translateX(-50%) translateY(${p * 110}px) scale(${1 - p * 0.1})`;
-        heroWord.style.opacity = `${1 - p * 0.85}`;
-      }
-      if (heroLeft) {
-        heroLeft.style.transform = `translateX(${-p * 42}px) translateY(${-p * 26}px)`;
-        heroLeft.style.opacity = `${1 - p * 0.88}`;
-      }
-      if (heroRight) {
-        heroRight.style.transform = `translateX(${p * 42}px) translateY(${-p * 26}px)`;
-        heroRight.style.opacity = `${1 - p * 0.88}`;
-      }
-    } else {
-      heroSubject.style.transform = `scale(${1 - p * 0.08}) translateY(${p * 28}px)`;
-      heroSubject.style.opacity = `${1 - p * 0.5}`;
+    if (poseStand && poseFold) {
+      poseStand.style.opacity = `${1 - foldT}`;
+      poseFold.style.opacity = `${foldT}`;
+      // Subtle matched breathing zoom as arms cross for real DSLR camera feel
+      const microScale = 1 + foldT * 0.032;
+      poseStand.style.transform = `scale(${microScale})`;
+      poseFold.style.transform = `scale(${microScale})`;
     }
 
-    if (scrollCue) scrollCue.style.opacity = p > 0.08 ? '0' : '1';
+    const isDesktop = window.innerWidth > 1024;
+    if (isDesktop) {
+      heroSubject.style.transform = `perspective(1200px) translateY(${exitT * 42}px) rotateX(${exitT * 8}deg) scale(${1 + foldT * 0.03 - exitT * 0.08})`;
+      heroSubject.style.opacity = `${1 - exitT * 0.72}`;
+
+      if (heroWord) {
+        heroWord.style.transform = `translateX(-50%) translateY(${p * 64}px) scale(${1 - foldT * 0.04 - exitT * 0.06})`;
+        heroWord.style.opacity = `${1 - exitT * 0.85}`;
+      }
+      if (heroLeft) {
+        heroLeft.style.transform = `translateX(${-exitT * 36}px) translateY(${-p * 16}px)`;
+        heroLeft.style.opacity = `${1 - exitT * 0.85}`;
+      }
+      if (heroRight) {
+        heroRight.style.transform = `translateX(${exitT * 36}px) translateY(${-p * 16}px)`;
+        heroRight.style.opacity = `${1 - exitT * 0.85}`;
+      }
+    } else {
+      heroSubject.style.transform = `scale(${1 + foldT * 0.02 - exitT * 0.05}) translateY(${exitT * 24}px)`;
+      heroSubject.style.opacity = `${1 - exitT * 0.5}`;
+    }
+
+    if (scrollCue) {
+      const cueSpan = scrollCue.querySelector('span');
+      if (cueSpan) cueSpan.textContent = foldT > 0.65 ? 'CONTINUE' : 'SCROLL TO FOLD';
+      scrollCue.style.opacity = p > 0.86 ? '0' : '1';
+    }
   };
 
   window.addEventListener('scroll', () => {

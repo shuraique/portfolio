@@ -71,15 +71,26 @@
           </div>
         </div>
 
-        <!-- CENTER FULL-BODY CUTOUT -->
+        <!-- CENTER FULL-BODY CUTOUT (SCROLL-SCRUBBED STANDING -> ARMS FOLDED!) -->
         <div class="hero-subject-wrap" id="heroSubject">
-          <img
-            src="assets/hero-full-body.png?v=4k"
-            alt="Shuraique Ahmed Kamal — Full-body studio portrait in tailored obsidian suit"
-            class="hero-subject-img"
-            id="heroImg"
-            decoding="sync"
-          />
+          <div class="pose-stack" id="poseStack">
+            <img
+              src="assets/hero-pose-stand.png?v=pose2"
+              alt="Shuraique Ahmed Kamal — Full-body studio portrait standing confident"
+              class="hero-subject-img pose-stand"
+              id="poseStand"
+              decoding="sync"
+              fetchpriority="high"
+            />
+            <img
+              src="assets/hero-pose-fold.png?v=pose2"
+              alt="Shuraique Ahmed Kamal — Full-body studio portrait with arms folded"
+              class="hero-subject-img pose-fold"
+              id="poseFold"
+              decoding="sync"
+              fetchpriority="high"
+            />
+          </div>
           <div class="hero-subject-fade" aria-hidden="true"></div>
         </div>
 
@@ -112,43 +123,48 @@
 
       <!-- SCROLL HINT -->
       <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-        <span>SCROLL</span>
+        <span>SCROLL TO FOLD</span>
         <span class="scroll-line"></span>
-      </div>
-    </div>
-
-    <!-- HERO BOTTOM INFINITE TICKER -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>PYTHON</span><i></i><span>JAVASCRIPT</span><i></i><span>NODE.JS</span><i></i>
-        <span>PYTORCH</span><i></i><span>FLASK</span><i></i><span>OPENCV</span><i></i>
-        <span>RAZORPAY</span><i></i><span>SHIPROCKET</span><i></i><span>TAILWIND CSS</span><i></i>
-        <span>SQLITE</span><i></i><span>STREAMLIT</span><i></i><span>GRAD-CAM</span><i></i>
-        <span>PYTHON</span><i></i><span>JAVASCRIPT</span><i></i><span>NODE.JS</span><i></i>
-        <span>PYTORCH</span><i></i><span>FLASK</span><i></i><span>OPENCV</span><i></i>
-        <span>RAZORPAY</span><i></i><span>SHIPROCKET</span><i></i><span>TAILWIND CSS</span><i></i>
-        <span>SQLITE</span><i></i><span>STREAMLIT</span><i></i><span>GRAD-CAM</span><i></i>
       </div>
     </div>
   </header>
 
+  <!-- HERO BOTTOM INFINITE TICKER -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>PYTHON</span><i></i><span>JAVASCRIPT</span><i></i><span>NODE.JS</span><i></i>
+      <span>PYTORCH</span><i></i><span>FLASK</span><i></i><span>OPENCV</span><i></i>
+      <span>RAZORPAY</span><i></i><span>SHIPROCKET</span><i></i><span>TAILWIND CSS</span><i></i>
+      <span>SQLITE</span><i></i><span>STREAMLIT</span><i></i><span>GRAD-CAM</span><i></i>
+      <span>PYTHON</span><i></i><span>JAVASCRIPT</span><i></i><span>NODE.JS</span><i></i>
+      <span>PYTORCH</span><i></i><span>FLASK</span><i></i><span>OPENCV</span><i></i>
+      <span>RAZORPAY</span><i></i><span>SHIPROCKET</span><i></i><span>TAILWIND CSS</span><i></i>
+      <span>SQLITE</span><i></i><span>STREAMLIT</span><i></i><span>GRAD-CAM</span><i></i>
+    </div>
+  </div>
+
   <main>
     <!-- ABOUT / PHILOSOPHY -->
-    <section class="section container" id="about">
+    <section class="section container about-sec" id="about">
       <div class="about-grid">
         <div class="section-meta wf-reveal">
           <span class="meta-idx">01 / ABOUT</span>
-          <h2 class="meta-title">Background &amp; Philosophy</h2>
-          <p class="meta-sub">Bengaluru (Bangalore), India · AITM (VTU) 2023–2027</p>
+          <h2 class="meta-title">Background &amp;<br />Philosophy</h2>
+          <p class="meta-sub">Bengaluru, India · AITM (VTU) · 2023–2027</p>
         </div>
         <div class="about-copy wf-reveal">
           <p class="editorial">
-            I engineer software built for real customers, real doctors, and real daily operations —
-            from <span class="hl">live Razorpay &amp; Shiprocket stores</span> generating automated
-            admin shipping labels, to <span class="hl">explainable Grad-CAM retinal AI</span>
-            highlighting diabetic lesions, to <span class="hl">privacy-first biometric vaults</span>
-            that keep sensitive files locked on-device.
+            I build production software for <strong>real users</strong> and <strong>daily operations</strong> —
+            shipping <span class="hl">live e-commerce platforms</span> with automated Razorpay checkout
+            and Shiprocket shipping labels, <span class="hl">explainable retinal AI</span> backed by Grad-CAM,
+            and <span class="hl">privacy-first biometric vaults</span>.
           </p>
+          <div class="about-proof">
+            <span><strong>2</strong> Live Stores</span>
+            <span><strong>0.9244</strong> DME ROC-AUC</span>
+            <span><strong>93.75%</strong> Severe DR Recall</span>
+            <span><strong>Bengaluru</strong> / Remote</span>
+          </div>
         </div>
       </div>
 
