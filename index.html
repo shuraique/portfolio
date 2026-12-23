@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuraique Ahmed Kamal — Software, Full-Stack &amp; AI Engineer</title>
+  <meta name="description" content="Portfolio of Shuraique Ahmed Kamal — Software & Full-Stack Developer, AI/Data Science & Applied Security engineer. Open to internships in Bengaluru (Bangalore) or Remote." />
+  <meta property="og:title" content="Shuraique Ahmed Kamal — Portfolio" />
+  <meta property="og:description" content="Live e-commerce platforms, Explainable AI medical screening (RetinaXAI), ILMS & Face Vault. Open to Bengaluru / Remote internships." />
+  <meta property="og:image" content="assets/portrait.png" />
+  <meta name="theme-color" content="#050d1a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071529' stroke='%2338bdf8' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%2338bdf8'%3ESK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR -->
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top">&lt;<span>SAK</span>/&gt;</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+        <a class="btn-cv-nav" href="assets/Shuraique-Ahmed-Kamal-CV.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>OPEN TO INTERNSHIPS · BENGALURU / REMOTE</span>
+        </div>
+        <h1>Shuraique<br /><span class="grad-text">Ahmed Kamal</span></h1>
+        <div class="role-line">
+          <span class="role-prefix">&gt;_</span>
+          <span id="typedRole">Software &amp; Full-Stack Developer</span><span class="caret" aria-hidden="true"></span>
+        </div>
+        <p class="hero-desc">
+          B.E. in <strong>CSE (Data Science)</strong> engineer at <strong>AITM, Bhatkal (VTU)</strong> shipping
+          production e-commerce websites with automated payment &amp; shipping pipelines, explainable AI
+          medical-imaging systems, and privacy-first biometric security tools.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">Explore Projects ↓</a>
+          <a class="btn btn-outline" href="assets/Shuraique-Ahmed-Kamal-CV.pdf" download>Download CV (PDF)</a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/shuraique" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/shuraiq-ahmed" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+          <a href="mailto:shuraiqak2005@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+
+      <!-- STUDIO PORTRAIT -->
+      <div class="hero-visual reveal">
+        <div class="portrait-ring">
+          <div class="portrait-inner">
+            <img src="assets/portrait.png" alt="Shuraique Ahmed Kamal — Software & Full-Stack Developer" />
+          </div>
+          <div class="float-badge fb-top">
+            <span class="fb-dot teal"></span>
+            <div><strong>0.9244</strong><small>DME ROC-AUC</small></div>
+          </div>
+          <div class="float-badge fb-bottom">
+            <span class="fb-dot green"></span>
+            <div><strong>2 Live Sites</strong><small>Razorpay · Shiprocket</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRICS -->
+    <section class="metrics-band container reveal">
+      <div class="metric-card">
+        <span class="m-val">2</span>
+        <span class="m-lbl">Live Commercial Stores</span>
+        <span class="m-sub">creamishglow.com · koreanglowbeauty.in</span>
+      </div>
+      <div class="metric-card">
+        <span class="m-val">0.9244</span>
+        <span class="m-lbl">DME ROC-AUC Score</span>
+        <span class="m-sub">EfficientNet-B3 · IDRiD (1,548 scans)</span>
+      </div>
+      <div class="metric-card">
+        <span class="m-val">93.75%</span>
+        <span class="m-lbl">Severe DR Sensitivity</span>
+        <span class="m-sub">Grad-CAM · 6/6 Tests Passed</span>
+      </div>
+      <div class="metric-card">
+        <span class="m-val">5</span>
+        <span class="m-lbl">Core Systems Shipped</span>
+        <span class="m-sub">Web · AI · Applied Security</span>
+      </div>
+      <div class="metric-card">
+        <span class="m-val">93/100</span>
+        <span class="m-lbl">2nd PUC Computer Science</span>
+        <span class="m-sub">B.E. CGPA: 7.5 / 10 (VTU)</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">01 // PORTFOLIO</span>
+        <h2>Featured Systems</h2>
+        <p>Click any project to explore architecture, metrics, and live links.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All (5)</button>
+        <button class="filter-btn" data-filter="ai">AI / ML</button>
+        <button class="filter-btn" data-filter="ecommerce">Live E-Commerce</button>
+        <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+        <button class="filter-btn" data-filter="security">Security</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="proj-card reveal" data-cat="ai fullstack" data-id="retinaxai" tabindex="0">
+          <div class="proj-img">
+            <img src="assets/poster-retinaxai.jpg" alt="RetinaXAI — Diabetic Retinopathy & Macular Edema Explainable AI" loading="lazy" />
+            <span class="proj-pill teal">Major Project · 2026</span>
+          </div>
+          <div class="proj-body">
+            <h3>RetinaXAI — DR &amp; DME Explainable AI</h3>
+            <p>Multi-task EfficientNet-B3 retinal screening with Grad-CAM heatmaps, lesion localization, 6-language UI (incl. RTL Arabic/Urdu), and clinical recommendations.</p>
+            <div class="tags"><span>PyTorch</span><span>timm</span><span>Grad-CAM</span><span>IDRiD</span></div>
+            <div class="proj-foot">
+              <span class="proj-link">View Case Study →</span>
+              <a href="https://github.com/shuraique/RetinaXAI" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal" data-cat="ecommerce fullstack" data-id="creamish" tabindex="0">
+          <div class="proj-img">
+            <img src="assets/poster-creamish.jpg" alt="Creamish Glow live e-commerce website" loading="lazy" />
+            <span class="proj-pill live"><i class="dot"></i> Live Store · 2026</span>
+          </div>
+          <div class="proj-body">
+            <h3>Creamish Glow</h3>
+            <p>Production skincare e-commerce storefront featuring Razorpay payments, Shiprocket shipping, automatic admin shipping labels, and order email automation.</p>
+            <div class="tags"><span>Node.js</span><span>Tailwind CSS</span><span>Razorpay</span><span>Shiprocket</span></div>
+            <div class="proj-foot">
+              <span class="proj-link">View Case Study →</span>
+              <a href="https://creamishglow.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live Site ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal" data-cat="ecommerce fullstack" data-id="koreanglow" tabindex="0">
+          <div class="proj-img">
+            <img src="assets/poster-koreanglow.jpg" alt="KoreanGlow Beauty live e-commerce website" loading="lazy" />
+            <span class="proj-pill live"><i class="dot"></i> Live Store · 2025</span>
+          </div>
+          <div class="proj-body">
+            <h3>KoreanGlow Beauty</h3>
+            <p>Live commercial beauty e-commerce website automating cart/checkout, Razorpay verification, Shiprocket courier labels, and transactional email orders.</p>
+            <div class="tags"><span>HTML/CSS</span><span>Node.js</span><span>Razorpay</span><span>Shiprocket</span></div>
+            <div class="proj-foot">
+              <span class="proj-link">View Case Study →</span>
+              <a href="https://koreanglowbeauty.in/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live Site ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal" data-cat="fullstack" data-id="ilms" tabindex="0">
+          <div class="proj-img">
+            <img src="assets/poster-ilms.jpg" alt="ILMS — Integrated Library Management System" loading="lazy" />
+            <span class="proj-pill blue">Full-Stack · 2025</span>
+          </div>
+          <div class="proj-body">
+            <h3>ILMS — Library Management System</h3>
+            <p>Multi-role platform (Member, Librarian, Admin) with 100 seeded books, multi-field search, 7-day loans, FIFO reservation queues, and ₹5/day overdue fines.</p>
+            <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>Vite</span></div>
+            <div class="proj-foot">
+              <span class="proj-link">View Case Study →</span>
+              <a href="https://github.com/shuraique/ilms" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal" data-cat="security ai" data-id="facevault" tabindex="0">
+          <div class="proj-img">
+            <img src="assets/poster-face-vault.jpg" alt="Face Vault — Biometric Digital Vault" loading="lazy" />
+            <span class="proj-pill amber">Solo Security Build · 2026</span>
+          </div>
+          <div class="proj-body">
+            <h3>Face Vault — Biometric Digital Vault</h3>
+            <p>Local biometric vault securing sensitive files &amp; folders behind OpenCV SFace facial verification, in-place encryption, and a Groq-powered Q&amp;A assistant.</p>
+            <div class="tags"><span>Python</span><span>OpenCV SFace</span><span>Streamlit</span><span>Groq</span></div>
+            <div class="proj-foot">
+              <span class="proj-link">View Case Study →</span>
+              <a href="https://github.com/shuraique/face-vault" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">02 // EXPERIENCE</span>
+        <h2>Production Delivery &amp; Engineering</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h3>Freelance Full-Stack Developer</h3>
+                <span class="tl-org">Creamish Glow &amp; KoreanGlow Beauty — Production E-Commerce</span>
+              </div>
+              <span class="tl-date">2025 – 2026</span>
+            </div>
+            <ul>
+              <li>Designed, built, and launched two live commercial e-commerce websites (<a href="https://creamishglow.com/" target="_blank" rel="noopener">creamishglow.com</a>, <a href="https://koreanglowbeauty.in/" target="_blank" rel="noopener">koreanglowbeauty.in</a>) with responsive checkout and order tracking.</li>
+              <li>Integrated <strong>Razorpay</strong> checkout &amp; verification workflows for secure online payments.</li>
+              <li>Automated <strong>Shiprocket</strong> fulfillment including <strong>automatic shipping-label generation and delivery to admin</strong> upon order placement.</li>
+              <li>Implemented transactional order-confirmation emails delivering real-time status updates to customers and store administration.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot secondary"></div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <h3>AI, Full-Stack &amp; Security Engineering Projects</h3>
+                <span class="tl-org">Independent &amp; Academic Work — AITM, Bhatkal</span>
+              </div>
+              <span class="tl-date">2023 – Present</span>
+            </div>
+            <ul>
+              <li>Co-built <strong>RetinaXAI</strong> (PyTorch, EfficientNet-B3, Grad-CAM) on 1,548 IDRiD scans achieving <strong>0.9244 ROC-AUC</strong> on DME screening and <strong>93.75%</strong> sight-threatening DR referral sensitivity.</li>
+              <li>Engineered <strong>ILMS</strong> (Flask, SQLite, Vite) with REST JSON APIs, session auth, reservation queues, fines, and 3 role-based dashboards.</li>
+              <li>Created <strong>Face Vault</strong> end-to-end using OpenCV SFace facial verification, local encryption, and Groq Q&amp;A assistance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">03 // TOOLKIT</span>
+        <h2>Technical Skills &amp; Integrations</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="sk-card">
+          <h4>Languages</h4>
+          <div class="chips"><span>Python</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>SQL</span></div>
+        </div>
+        <div class="sk-card">
+          <h4>Frameworks &amp; Backend</h4>
+          <div class="chips"><span>Node.js</span><span>Flask</span><span>Tailwind CSS</span><span>Vite</span><span>Streamlit</span><span>REST JSON APIs</span></div>
+        </div>
+        <div class="sk-card">
+          <h4>AI &amp; Computer Vision</h4>
+          <div class="chips"><span>PyTorch</span><span>timm</span><span>EfficientNet-B3</span><span>Grad-CAM (XAI)</span><span>OpenCV SFace</span><span>Groq API</span></div>
+        </div>
+        <div class="sk-card">
+          <h4>E-Commerce &amp; Tooling</h4>
+          <div class="chips"><span>Razorpay API</span><span>Shiprocket API</span><span>Email Automation</span><span>SQLite</span><span>Pytest</span><span>Gunicorn</span><span>Git &amp; GitHub</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials" class="section container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">04 // CREDENTIALS</span>
+        <h2>Education, Certifications &amp; Languages</h2>
+      </div>
+      <div class="cred-grid reveal">
+        <div class="cred-card">
+          <h3>Education</h3>
+          <div class="edu-row">
+            <div>
+              <strong>B.E. in CSE (Data Science)</strong>
+              <p>Anjuman Institute of Technology &amp; Management (AITM), Bhatkal · VTU</p>
+            </div>
+            <div class="edu-right"><span>2023 – 2027</span><strong>7.5 CGPA</strong></div>
+          </div>
+          <div class="edu-row">
+            <div>
+              <strong>2nd PUC (Class 12) — Science (PCMC)</strong>
+              <p>Anjuman PU College, Bhatkal · KSEAB</p>
+            </div>
+            <div class="edu-right"><span>2023</span><strong>78.17% (CS: 93)</strong></div>
+          </div>
+          <div class="edu-row last">
+            <div>
+              <strong>SSLC (Class 10)</strong>
+              <p>Islamia Anglo Urdu High School, Bhatkal · KSEEB</p>
+            </div>
+            <div class="edu-right"><span>2021</span><strong>72.8%</strong></div>
+          </div>
+        </div>
+
+        <div class="cred-card">
+          <h3>Certifications</h3>
+          <div class="cert-item"><span class="cert-badge cisco">CISCO</span><div><strong>Networking Basics</strong><p>Cisco Networking Academy</p></div></div>
+          <div class="cert-item"><span class="cert-badge solo">SOLO</span><div><strong>Python for Beginners</strong><p>SoloLearn</p></div></div>
+
+          <h3 class="mt">Languages</h3>
+          <div class="lang-list">
+            <div class="lang-row"><span>Hindi</span><small>Native</small><div class="bar"><i style="width:100%"></i></div></div>
+            <div class="lang-row"><span>Urdu</span><small>Proficient, C2</small><div class="bar"><i style="width:96%"></i></div></div>
+            <div class="lang-row"><span>English</span><small>Upper Int., B2</small><div class="bar"><i style="width:82%"></i></div></div>
+            <div class="lang-row"><span>Arabic</span><small>Elementary, A2</small><div class="bar"><i style="width:45%"></i></div></div>
+            <div class="lang-row"><span>Kannada</span><small>Beginner, A1</small><div class="bar"><i style="width:28%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <div class="contact-box reveal">
+        <div class="status-pill center-pill">
+          <span class="pulse-dot"></span>
+          <span>AVAILABLE FOR INTERNSHIPS · BENGALURU (BANGALORE) / REMOTE</span>
+        </div>
+        <h2>Let's Build Something Meaningful</h2>
+        <p>Looking for Software Engineering, Full-Stack Web, Data Science, Explainable AI, or Applied Security internships in <strong>Bengaluru</strong> or remote.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/shuraiq-ahmed" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <button class="btn btn-outline" id="copyEmailBtn" type="button">Copy Email: shuraiqak2005@gmail.com</button>
+          <a class="btn btn-outline" href="assets/Shuraique-Ahmed-Kamal-CV.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© 2026 <strong>Shuraique Ahmed Kamal</strong> · Bhatkal → Bengaluru, Karnataka, India</span>
+    <div class="footer-links">
+      <a href="https://github.com/shuraique" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/shuraiq-ahmed" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:shuraiqak2005@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalCloseBg"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <span class="modal-tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul id="modalPoints"></ul>
+        <div class="tags" id="modalTags"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
