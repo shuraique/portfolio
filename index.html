@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shuraique Ahmed Kamal — Portfolio</title>
-  <meta name="description" content="Shuraique Ahmed Kamal — Software & Full-Stack Developer, AI / Data Science & Applied Security. Live e-commerce stores, RetinaXAI, ILMS & Face Vault. Open to Bengaluru / Remote internships." />
+  <title>Shuraique Ahmed Kamal — Software, Full-Stack &amp; AI</title>
+  <meta name="description" content="Portfolio of Shuraique Ahmed Kamal — Software & Full-Stack Developer, AI / Data Science & Applied Security. Live e-commerce platforms, RetinaXAI, ILMS & Face Vault. Based in Bengaluru, India." />
   <meta property="og:title" content="Shuraique Ahmed Kamal — Software, Full-Stack & AI" />
-  <meta property="og:description" content="2 live commercial stores, 0.9244 ROC-AUC explainable AI, ILMS & Face Vault. Open to internships in Bengaluru / Remote." />
-  <meta property="og:image" content="assets/hero-full-body.png" />
-  <meta name="theme-color" content="#050505" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050505' stroke='%23ff2e2e' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='800' fill='%23ffffff'%3ESAK%3C/text%3E%3C/svg%3E" />
+  <meta property="og:description" content="2 live commercial stores, 0.9244 ROC-AUC explainable AI, ILMS & Face Vault. Open to Bengaluru / Remote internships." />
+  <meta property="og:image" content="assets/hero-pose-fold.png" />
+  <meta name="theme-color" content="#0f0d0b" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f0d0b' stroke='%23e6a952' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='serif' font-style='italic' font-size='13' font-weight='700' fill='%23faf5ec'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- WARM FILM GRAIN TEXTURE -->
+  <div class="grain" aria-hidden="true"></div>
+
   <!-- PRELOADER -->
   <div id="preloader" aria-hidden="true">
     <div class="preloader-ring">
       <div class="preloader-badge">SAK</div>
       <canvas id="preloader-canvas"></canvas>
     </div>
-    <p class="preloader-label">INITIALIZING PORTFOLIO</p>
+    <p class="preloader-label">CRAFTING EXPERIENCE</p>
   </div>
 
-  <!-- FLOATING CURSOR SWARM OVERLAY -->
+  <!-- FLOATING WARM AMBER SPARK OVERLAY -->
   <canvas id="swarm-canvas" aria-hidden="true"></canvas>
 
   <!-- STICKY FLOATING PILL NAVBAR -->
@@ -40,42 +43,66 @@
     <a class="pill-link" href="#contact" data-sec="contact">Contact</a>
   </nav>
 
-  <!-- HERO (FULL-BODY CONFIDENT + 3D PERSPECTIVE GRID + SCROLL-FOLD PARALLAX) -->
+  <!-- EDITORIAL HERO: 3-LAYER TEXT x SUBJECT DEPTH SANDWICH + ARMS-FOLDED SCROLL MORPH -->
   <header class="hero" id="home">
     <div class="hero-stage" id="heroStage">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grid-wrap" aria-hidden="true">
-        <div class="hero-grid-floor"></div>
+      <!-- Warm studio ambient glow & subtle golden architectural rings -->
+      <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="hero-aura-ring ring-a" aria-hidden="true"></div>
+      <div class="hero-aura-ring ring-b" aria-hidden="true"></div>
+
+      <!-- LAYER 1 (BEHIND SUBJECT): MASSIVE EDITORIAL WORDMARK -->
+      <div class="hero-word-back" id="heroWordBack" aria-hidden="true">
+        <span>SHURAIQUE</span>
       </div>
 
-      <!-- GIANT BACKGROUND DISPLAY WORD -->
-      <div class="hero-word-bg" id="heroWord" aria-hidden="true">PORTFOLIO</div>
+      <div class="hero-grid container">
+        <!-- LEFT EDITORIAL COLUMN (clean breathing room — zero clutter!) -->
+        <div class="hero-copy" id="heroCopy">
+          <div class="avail-pill">
+            <span class="avail-dot"></span>
+            <span>BENGALURU, INDIA · OPEN TO INTERNSHIPS</span>
+          </div>
 
-      <div class="hero-inner">
-        <!-- LEFT COLUMN -->
-        <div class="hero-left wf-box" id="heroLeft">
-          <span class="hero-kicker">Hey, I&apos;m</span>
-          <h1 class="hero-name">
-            <span>SHURAIQUE</span>
-            <span>AHMED</span>
-            <span class="accent-slant">KAMAL.</span>
+          <h1 class="hero-headline">
+            <span class="hl-top">Software &amp;</span>
+            <span class="hl-mid"><em>Full-Stack</em> AI</span>
+            <span class="hl-bot">Engineer<span class="gold-dot">.</span></span>
           </h1>
-          <p class="hero-role">SOFTWARE · FULL-STACK · AI · SECURITY</p>
-          <p class="hero-bio">
-            B.E. in CSE (Data Science) engineer at AITM, Bhatkal shipping live e-commerce stores,
-            explainable medical AI, and privacy-first biometric tools.
+
+          <p class="hero-desc">
+            I&apos;m <strong>Shuraique Ahmed Kamal</strong> — B.E. CSE (Data Science) at AITM,
+            building live e-commerce stores, explainable medical AI, and privacy-first biometric vaults.
           </p>
+
           <div class="hero-actions">
-            <a class="btn-red" href="#work">View My Work <span>↓</span></a>
-            <a class="btn-ghost" href="assets/Shuraique-Ahmed-Kamal-CV.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+            <a class="btn-gold" href="#work">Explore Work <span>↓</span></a>
+            <a class="btn-line" href="assets/Shuraique-Ahmed-Kamal-CV.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hm">
+              <strong>02</strong>
+              <span>Live Stores</span>
+            </div>
+            <div class="hm-sep"></div>
+            <div class="hm">
+              <strong>0.92</strong>
+              <span>DME ROC-AUC</span>
+            </div>
+            <div class="hm-sep"></div>
+            <div class="hm">
+              <strong>05</strong>
+              <span>Systems Built</span>
+            </div>
           </div>
         </div>
 
-        <!-- CENTER FULL-BODY CUTOUT (SCROLL-SCRUBBED STANDING -> ARMS FOLDED!) -->
-        <div class="hero-subject-wrap" id="heroSubject">
+        <!-- LAYER 2 (MIDDLE): RIGHT-WEIGHTED COMMANDING FULL-BODY SUBJECT + SCROLL MORPH -->
+        <div class="hero-subject-col" id="heroSubject">
           <div class="pose-stack" id="poseStack">
             <img
-              src="assets/hero-pose-stand.png?v=pose2"
+              src="assets/hero-pose-stand.png?v=gold1"
               alt="Shuraique Ahmed Kamal — Full-body studio portrait standing confident"
               class="hero-subject-img pose-stand"
               id="poseStand"
@@ -83,7 +110,7 @@
               fetchpriority="high"
             />
             <img
-              src="assets/hero-pose-fold.png?v=pose2"
+              src="assets/hero-pose-fold.png?v=gold1"
               alt="Shuraique Ahmed Kamal — Full-body studio portrait with arms folded"
               class="hero-subject-img pose-fold"
               id="poseFold"
@@ -92,44 +119,29 @@
             />
           </div>
           <div class="hero-subject-fade" aria-hidden="true"></div>
-        </div>
 
-        <!-- RIGHT COLUMN -->
-        <div class="hero-right wf-box" id="heroRight">
-          <div class="avail-chip">
-            <span class="avail-dot"></span>
-            <span>OPEN · BENGALURU / REMOTE</span>
-          </div>
-          <h2 class="hero-tagline">Building real web, AI &amp; security systems for production</h2>
-          <p class="hero-sub">
-            From automated Razorpay + Shiprocket checkout stores to clinical Grad-CAM retinal screening models.
-          </p>
-          <div class="hero-kpis">
-            <div class="kpi-card">
-              <strong class="kpi-num">2</strong>
-              <span class="kpi-lbl">Live Stores</span>
-            </div>
-            <div class="kpi-card">
-              <strong class="kpi-num">0.92</strong>
-              <span class="kpi-lbl">DME AUC</span>
-            </div>
-            <div class="kpi-card">
-              <strong class="kpi-num">5</strong>
-              <span class="kpi-lbl">Systems</span>
-            </div>
+          <!-- Tiny editorial pose status pill -->
+          <div class="pose-badge" id="poseBadge" aria-hidden="true">
+            <span class="pb-dot"></span>
+            <span id="poseLabel">01 / INTRODUCING</span>
           </div>
         </div>
       </div>
 
-      <!-- SCROLL HINT -->
+      <!-- LAYER 3 (IN FRONT OF LOWER SUBJECT): HOLLOW INTERLEAVED FOREGROUND TYPOGRAPHY -->
+      <div class="hero-word-front" id="heroWordFront" aria-hidden="true">
+        <span>PORTFOLIO &rsquo;26</span>
+      </div>
+
+      <!-- MINIMAL SCROLL CUE -->
       <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-        <span>SCROLL TO FOLD</span>
+        <span id="scrollCueTxt">SCROLL TO FOLD</span>
         <span class="scroll-line"></span>
       </div>
     </div>
   </header>
 
-  <!-- HERO BOTTOM INFINITE TICKER -->
+  <!-- WARM TICKER STRIP -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <span>PYTHON</span><i></i><span>JAVASCRIPT</span><i></i><span>NODE.JS</span><i></i>
@@ -144,19 +156,19 @@
   </div>
 
   <main>
-    <!-- ABOUT / PHILOSOPHY -->
+    <!-- 01 / ABOUT -->
     <section class="section container about-sec" id="about">
       <div class="about-grid">
-        <div class="section-meta wf-reveal">
-          <span class="meta-idx">01 / ABOUT</span>
-          <h2 class="meta-title">Background &amp;<br />Philosophy</h2>
+        <div class="section-meta reveal">
+          <span class="meta-idx">01 — ABOUT</span>
+          <h2 class="meta-title">Background &amp;<br /><em>Philosophy</em></h2>
           <p class="meta-sub">Bengaluru, India · AITM (VTU) · 2023–2027</p>
         </div>
-        <div class="about-copy wf-reveal">
+        <div class="about-copy reveal">
           <p class="editorial">
-            I build production software for <strong>real users</strong> and <strong>daily operations</strong> —
-            shipping <span class="hl">live e-commerce platforms</span> with automated Razorpay checkout
-            and Shiprocket shipping labels, <span class="hl">explainable retinal AI</span> backed by Grad-CAM,
+            I design and engineer software for <strong>real customers</strong> and <strong>daily operations</strong> —
+            shipping <span class="hl">live e-commerce platforms</span> with automated Razorpay payments
+            and Shiprocket shipping labels, <span class="hl">explainable retinal AI</span> guided by Grad-CAM,
             and <span class="hl">privacy-first biometric vaults</span>.
           </p>
           <div class="about-proof">
@@ -169,46 +181,46 @@
       </div>
 
       <div class="pillars-grid">
-        <article class="pillar-card wf-reveal">
+        <article class="pillar-card reveal">
           <span class="pillar-num">01</span>
           <h3>Ship real, ship end-to-end</h3>
-          <p>Live commercial websites with payments, order emails, courier fulfillment, and automated admin shipping labels — not just toy demos.</p>
+          <p>Production commercial stores with live checkout, email notifications, courier fulfillment, and automated admin shipping labels — never toy mockups.</p>
         </article>
-        <article class="pillar-card wf-reveal">
+        <article class="pillar-card reveal">
           <span class="pillar-num">02</span>
           <h3>Explainable AI, not black boxes</h3>
-          <p>Clinical models paired with Grad-CAM heatmaps, multilingual triage guidance, and verified test suites across 1,548 real scans.</p>
+          <p>Multi-task clinical models paired with Grad-CAM overlays, multilingual triage guidance, and automated tests verified on 1,548 IDRiD scans.</p>
         </article>
-        <article class="pillar-card wf-reveal">
+        <article class="pillar-card reveal">
           <span class="pillar-num">03</span>
           <h3>Security by design</h3>
-          <p>Local biometric verification, zero leaked credentials on public repositories, clean showcase architecture, and disciplined access control.</p>
+          <p>Local biometric access control, zero leaked secrets in public repositories, clean showcase architecture, and disciplined engineering habits.</p>
         </article>
       </div>
     </section>
 
-    <!-- WORK / FEATURED PROJECTS -->
+    <!-- 02 / WORK -->
     <section class="section container" id="work">
-      <div class="work-header wf-reveal">
-        <h2 class="display-stack">
-          <span>THINGS I&apos;VE</span>
-          <span class="accent-slant">SHIPPED.</span>
-        </h2>
+      <div class="work-header reveal">
+        <div>
+          <span class="meta-idx">02 — SELECTED WORK</span>
+          <h2 class="display-title">Things I&apos;ve <em>Shipped.</em></h2>
+        </div>
         <p class="work-lead">
-          Production e-commerce platforms, explainable medical-imaging AI, full-stack systems,
-          and applied biometric security tools — built and deployed for real use.
+          Live commercial platforms, explainable medical-imaging AI, full-stack systems,
+          and applied biometric security tools — built for real-world use.
         </p>
       </div>
 
-      <!-- FEATURED FULL-WIDTH CARD -->
-      <a class="work-featured wf-reveal" href="https://github.com/shuraique/RetinaXAI" target="_blank" rel="noopener">
+      <!-- FEATURED PROJECT -->
+      <a class="work-featured reveal" href="https://github.com/shuraique/RetinaXAI" target="_blank" rel="noopener">
         <div class="wf-content">
           <div class="wf-tags">
             <span>FEATURED · 2026</span>
             <span>EXPLAINABLE AI</span>
             <span>TEAM OF 4</span>
           </div>
-          <h3>RETINAXAI</h3>
+          <h3>RetinaXAI</h3>
           <p>
             Multi-task <strong>EfficientNet-B3</strong> retinal screening system for Diabetic Retinopathy &amp;
             Macular Edema detection with <strong>Grad-CAM</strong> heatmaps, 6-language clinical UI
@@ -226,41 +238,41 @@
 
       <!-- STACKED PROJECT ROWS -->
       <div class="work-rows">
-        <a class="work-row wf-reveal" href="https://creamishglow.com/" target="_blank" rel="noopener">
+        <a class="work-row reveal" href="https://creamishglow.com/" target="_blank" rel="noopener">
           <div class="wr-left">
             <span class="wr-idx">02</span>
             <div>
-              <h3>CREAMISH GLOW</h3>
+              <h3>Creamish Glow</h3>
               <p>Live commercial skincare store with Razorpay payments, Shiprocket fulfillment, automatic admin shipping labels &amp; email orders.</p>
               <span class="wr-stack">HTML · CSS · Tailwind CSS · Node.js · Razorpay · Shiprocket</span>
             </div>
           </div>
           <div class="wr-right">
-            <strong>LIVE 2026</strong>
+            <strong>LIVE ’26</strong>
             <span>creamishglow.com ↗</span>
           </div>
         </a>
 
-        <a class="work-row wf-reveal" href="https://koreanglowbeauty.in/" target="_blank" rel="noopener">
+        <a class="work-row reveal" href="https://koreanglowbeauty.in/" target="_blank" rel="noopener">
           <div class="wr-left">
             <span class="wr-idx">03</span>
             <div>
-              <h3>KOREANGLOW BEAUTY</h3>
+              <h3>KoreanGlow Beauty</h3>
               <p>Production K-beauty storefront featuring end-to-end cart/checkout, Razorpay verification, courier labels &amp; order email automation.</p>
               <span class="wr-stack">HTML · CSS · Tailwind CSS · Node.js · Razorpay · Shiprocket</span>
             </div>
           </div>
           <div class="wr-right">
-            <strong>LIVE 2025</strong>
+            <strong>LIVE ’25</strong>
             <span>koreanglowbeauty.in ↗</span>
           </div>
         </a>
 
-        <a class="work-row wf-reveal" href="https://github.com/shuraique/ilms" target="_blank" rel="noopener">
+        <a class="work-row reveal" href="https://github.com/shuraique/ilms" target="_blank" rel="noopener">
           <div class="wr-left">
             <span class="wr-idx">04</span>
             <div>
-              <h3>ILMS — LIBRARY SYSTEM</h3>
+              <h3>ILMS — Library System</h3>
               <p>Full-stack multi-role library platform (Member / Librarian / Admin) with 100 auto-seeded books, 7-day loans, FIFO reservations &amp; INR 5/day fines.</p>
               <span class="wr-stack">Python · Flask · SQLite · Vite · Gunicorn · Pytest</span>
             </div>
@@ -271,11 +283,11 @@
           </div>
         </a>
 
-        <a class="work-row wf-reveal" href="https://github.com/shuraique/face-vault" target="_blank" rel="noopener">
+        <a class="work-row reveal" href="https://github.com/shuraique/face-vault" target="_blank" rel="noopener">
           <div class="wr-left">
             <span class="wr-idx">05</span>
             <div>
-              <h3>FACE VAULT</h3>
+              <h3>Face Vault</h3>
               <p>Privacy-first biometric vault securing local files &amp; folders via face enrollment, in-place encryption, OpenCV SFace &amp; Groq Q&amp;A assistant.</p>
               <span class="wr-stack">Python · Streamlit · OpenCV SFace · HTML/CSS/JS · Groq</span>
             </div>
@@ -288,23 +300,22 @@
       </div>
     </section>
 
-    <!-- RESULTS & TIMELINE -->
+    <!-- 03 / RESULTS & TIMELINE -->
     <section class="section container" id="results">
       <div class="results-grid">
-        <div class="results-left wf-reveal">
-          <h2 class="display-stack">
-            <span>FAST HANDS.</span>
-            <span class="accent-slant">REAL RESULTS.</span>
-          </h2>
+        <div class="results-left reveal">
+          <span class="meta-idx">03 — IMPACT</span>
+          <h2 class="display-title">Sharp Craft.<br /><em>Real Results.</em></h2>
           <div class="big-stat">
             <span id="countStat">93.75</span><small>%</small>
           </div>
           <p class="big-stat-lbl">
-            Sight-threatening DR (≥G3) sensitivity on IDRiD evaluation — plus <strong>88.02%</strong> referable DR &amp; <strong>85.76%</strong> DME accuracy.
+            Sight-threatening DR (≥G3) sensitivity on IDRiD evaluation — alongside
+            <strong>88.02%</strong> referable DR &amp; <strong>85.76%</strong> DME accuracy.
           </p>
         </div>
 
-        <div class="timeline wf-reveal">
+        <div class="timeline reveal">
           <div class="tl-row">
             <div>
               <h4>B.E. in CSE (Data Science)</h4>
@@ -358,71 +369,65 @@
       </div>
     </section>
 
-    <!-- MANIFESTO INTERLUDE + TILTED RED QUOTE CARD -->
+    <!-- MANIFESTO + WARM GOLD/COPPER TILTED CARD -->
     <section class="section container manifesto">
       <div class="manifesto-grid">
-        <div class="wf-reveal">
-          <h2 class="display-stack large">
-            <span>LESS TALK.</span>
-            <span class="accent-slant">MORE DEPLOYS.</span>
-          </h2>
+        <div class="reveal">
+          <h2 class="display-title xl">Less Talk.<br /><em>More Deploys.</em></h2>
           <p class="manifesto-copy">
             Available immediately for <strong>Software Engineering</strong>, <strong>Full-Stack Web</strong>,
             <strong>Data Science / AI</strong>, and <strong>Applied Security</strong> internships in
             <strong>Bengaluru (Bangalore)</strong> or <strong>Remote</strong>.
           </p>
         </div>
-        <div class="quote-tilt-wrap wf-reveal">
+        <div class="quote-tilt-wrap reveal">
           <div class="quote-tilt">
             <span>&ldquo;</span>
-            <p>IF IT ISN&apos;T IN PRODUCTION, IT&apos;S JUST A RUMOUR.</p>
+            <p>If it isn&apos;t in production, it&apos;s just a rumour.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STACK / TOOLKIT -->
+    <!-- 04 / TOOLKIT -->
     <section class="section container" id="stack">
-      <div class="stack-header wf-reveal">
-        <span class="meta-idx">02 / STACK</span>
-        <h2 class="display-stack">
-          <span>THE</span>
-          <span class="accent-slant">TOOLKIT.</span>
-        </h2>
+      <div class="stack-header reveal">
+        <span class="meta-idx">04 — CAPABILITIES</span>
+        <h2 class="display-title">The <em>Toolkit.</em></h2>
       </div>
 
       <div class="toolkit-grid">
-        <div class="tool-card wf-reveal">
+        <div class="tool-card reveal">
           <h3>Frontend Systems</h3>
           <div class="tool-pills">
             <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Tailwind CSS</span><span>Vite</span><span>RTL / i18n</span>
           </div>
         </div>
-        <div class="tool-card wf-reveal">
+        <div class="tool-card reveal">
           <h3>Backend &amp; APIs</h3>
           <div class="tool-pills">
             <span>Node.js</span><span>Python</span><span>Flask</span><span>REST APIs</span><span>Gunicorn</span><span>SQLite</span>
           </div>
         </div>
-        <div class="tool-card wf-reveal">
+        <div class="tool-card reveal">
           <h3>Applied AI &amp; Vision</h3>
           <div class="tool-pills">
             <span>PyTorch</span><span>timm</span><span>EfficientNet-B3</span><span>Grad-CAM</span><span>OpenCV SFace</span><span>Groq API</span>
           </div>
         </div>
-        <div class="tool-card wf-reveal">
+        <div class="tool-card reveal">
           <h3>Data &amp; Testing</h3>
           <div class="tool-pills">
             <span>SQL</span><span>NumPy</span><span>Streamlit</span><span>Pytest</span><span>IDRiD Dataset</span><span>Data Science</span>
           </div>
         </div>
-        <div class="tool-card wf-reveal">
+        <div class="tool-card reveal">
           <h3>Commerce &amp; Fulfillment</h3>
           <div class="tool-pills">
             <span>Razorpay</span><span>Shiprocket</span><span>Auto Shipping Labels</span><span>Order Emails</span><span>Checkout Flows</span>
           </div>
         </div>
-        <div class="tool-card wf-reveal">
+        <div class="tool-card reveal">
           <h3>Security &amp; Credentials</h3>
           <div class="tool-pills">
             <span>Applied Security</span><span>Git &amp; GitHub</span><span>Networking Basics (Cisco)</span><span>Python (SoloLearn)</span>
@@ -431,7 +436,7 @@
       </div>
     </section>
 
-    <!-- SECOND MARQUEE -->
+    <!-- SECOND TICKER -->
     <div class="marquee marquee-alt" aria-hidden="true">
       <div class="marquee-track reverse">
         <span>RETINAXAI</span><i></i><span>CREAMISH GLOW</span><i></i><span>KOREANGLOW BEAUTY</span><i></i>
@@ -443,16 +448,12 @@
       </div>
     </div>
 
-    <!-- CONTACT & 3D PARTICLE SPHERE -->
+    <!-- 05 / CONTACT & WARM 3D PARTICLE SPHERE -->
     <section class="section container contact-sec" id="contact">
       <div class="contact-grid">
-        <div class="contact-left wf-reveal">
-          <span class="meta-idx">03 / CONTACT</span>
-          <h2 class="display-stack">
-            <span>LET&apos;S BUILD</span>
-            <span>SOMETHING</span>
-            <span class="accent-slant">BOLD.</span>
-          </h2>
+        <div class="contact-left reveal">
+          <span class="meta-idx">05 — CONTACT</span>
+          <h2 class="display-title">Let&apos;s Build<br />Something <em>Bold.</em></h2>
           <p class="contact-sub">
             Seeking <strong>Software / Full-Stack / AI / Security</strong> internships in
             <strong>Bengaluru (Bangalore)</strong> or <strong>Remote</strong>. Languages:
@@ -460,7 +461,7 @@
           </p>
 
           <div class="contact-cta-row">
-            <a class="btn-red" href="https://www.linkedin.com/in/shuraiq-ahmed" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+            <a class="btn-gold" href="https://www.linkedin.com/in/shuraiq-ahmed" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
             <button class="btn-email" id="copyEmail" type="button" data-email="shuraiqak2005@gmail.com">
               <span id="emailTxt">shuraiqak2005@gmail.com</span>
               <em id="copyTag">Copy</em>
@@ -477,15 +478,15 @@
           </div>
         </div>
 
-        <div class="contact-right wf-reveal">
-          <canvas id="sphere-canvas" width="460" height="460" aria-label="Interactive 3D particle sphere"></canvas>
+        <div class="contact-right reveal">
+          <canvas id="sphere-canvas" width="460" height="460" aria-label="Interactive warm gold 3D particle sphere"></canvas>
           <span class="sphere-cap">READY TO SHIP · BENGALURU / REMOTE</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- EDGE-TO-EDGE HOLLOW FOOTER WORDMARK -->
+  <!-- EDGE-TO-EDGE HOLLOW WORDMARK FOOTER -->
   <footer class="footer">
     <div class="footer-glow" aria-hidden="true"></div>
     <div class="footer-word" aria-hidden="true">SHURAIQUE AHMED</div>

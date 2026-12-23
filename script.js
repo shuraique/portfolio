@@ -1,42 +1,40 @@
 (() => {
   'use strict';
 
-  const COLORS = ['#ff2e2e', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#a855f7'];
+  // Warm luxury palette matching Espresso × Champagne Gold × Burnt Copper × Ivory
+  const COLORS = ['#f5d79b', '#e6a952', '#d97736', '#faf5ec', '#c2854b', '#8aa38c'];
 
-  // 1. PRELOADER RADIATING CURSOR SPRITES + WIREFRAME BUILD
+  // 1. PRELOADER ORBITAL SPARKS
   const preloader = document.getElementById('preloader');
   const pCanvas = document.getElementById('preloader-canvas');
   let preloaderRunning = true;
 
   if (pCanvas) {
     const ctx = pCanvas.getContext('2d');
-    const size = 220;
+    const size = 210;
     pCanvas.width = size * 2;
     pCanvas.height = size * 2;
     ctx.scale(2, 2);
-    const sprites = Array.from({ length: 14 }, (_, i) => ({
+    const orbs = Array.from({ length: 14 }, (_, i) => ({
       angle: (Math.PI * 2 * i) / 14,
-      dist: 62 + (i % 3) * 14,
-      speed: 0.032 + (i % 4) * 0.006,
+      dist: 64 + (i % 3) * 13,
+      speed: 0.026 + (i % 4) * 0.005,
       color: COLORS[i % COLORS.length],
+      r: 2.6 + (i % 3) * 1.1,
     }));
     const drawPreloader = () => {
       if (!preloaderRunning) return;
       ctx.clearRect(0, 0, size, size);
-      sprites.forEach((s) => {
-        s.angle += s.speed;
-        const x = size / 2 + Math.cos(s.angle) * s.dist;
-        const y = size / 2 + Math.sin(s.angle) * s.dist;
+      orbs.forEach((o) => {
+        o.angle += o.speed;
+        const x = size / 2 + Math.cos(o.angle) * o.dist;
+        const y = size / 2 + Math.sin(o.angle) * o.dist;
         ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(s.angle + Math.PI / 2);
-        ctx.fillStyle = s.color;
+        ctx.fillStyle = o.color;
+        ctx.shadowColor = o.color;
+        ctx.shadowBlur = 10;
         ctx.beginPath();
-        ctx.moveTo(0, -6);
-        ctx.lineTo(4.5, 5);
-        ctx.lineTo(0, 2.5);
-        ctx.lineTo(-4.5, 5);
-        ctx.closePath();
+        ctx.arc(x, y, o.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       });
@@ -46,151 +44,145 @@
   }
 
   window.addEventListener('load', () => {
-    document.body.classList.add('wireframing');
     setTimeout(() => {
       if (preloader) preloader.classList.add('done');
       preloaderRunning = false;
-      spawnSwarmBurst(18);
-      setTimeout(() => document.body.classList.remove('wireframing'), 650);
-    }, 850);
+      spawnSparkBurst(16);
+    }, 780);
   });
-
-  // Safety fallback in case load event fires slowly
   setTimeout(() => {
     if (preloader && !preloader.classList.contains('done')) {
       preloader.classList.add('done');
       preloaderRunning = false;
-      document.body.classList.remove('wireframing');
     }
-  }, 2200);
+  }, 2000);
 
-  // 2. FLOATING CURSOR-SPRITE SWARM OVERLAY
+  // 2. SUBTLE WARM AMBER SPARKS ON REVEAL
   const sCanvas = document.getElementById('swarm-canvas');
   let sCtx = null;
-  let particles = [];
-  const resizeSwarm = () => {
+  let sparks = [];
+  const resizeSparks = () => {
     if (!sCanvas) return;
     sCanvas.width = window.innerWidth;
     sCanvas.height = window.innerHeight;
     sCtx = sCanvas.getContext('2d');
   };
-  resizeSwarm();
-  window.addEventListener('resize', resizeSwarm);
+  resizeSparks();
+  window.addEventListener('resize', resizeSparks);
 
-  function spawnSwarmBurst(count = 10, targetY = null) {
+  function spawnSparkBurst(count = 8, targetY = null) {
     if (!sCanvas) return;
     for (let i = 0; i < count; i++) {
-      const x = Math.random() * window.innerWidth;
-      const y = targetY !== null ? targetY + (Math.random() - 0.5) * 180 : Math.random() * window.innerHeight;
-      particles.push({
-        x,
-        y,
-        vx: (Math.random() - 0.5) * 6.5,
-        vy: (Math.random() - 0.5) * 5.0,
-        rot: Math.random() * Math.PI * 2,
+      sparks.push({
+        x: Math.random() * window.innerWidth,
+        y: targetY !== null ? targetY + (Math.random() - 0.5) * 160 : Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 4.2,
+        vy: -1.0 - Math.random() * 2.8,
         life: 1,
         decay: 0.015 + Math.random() * 0.012,
         color: COLORS[i % COLORS.length],
-        size: 6 + Math.random() * 4,
+        r: 1.8 + Math.random() * 2.4,
       });
     }
   }
 
-  const animateSwarm = () => {
-    if (sCtx && particles.length > 0) {
+  const animateSparks = () => {
+    if (sCtx && sparks.length > 0) {
       sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
-      particles = particles.filter((p) => p.life > 0.02);
-      particles.forEach((p) => {
+      sparks = sparks.filter((p) => p.life > 0.02);
+      sparks.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vx *= 0.96;
-        p.vy *= 0.96;
-        p.rot += 0.06;
+        p.vx *= 0.97;
         p.life -= p.decay;
         sCtx.save();
-        sCtx.globalAlpha = Math.max(0, p.life);
-        sCtx.translate(p.x, p.y);
-        sCtx.rotate(p.rot);
+        sCtx.globalAlpha = Math.max(0, p.life * 0.8);
         sCtx.fillStyle = p.color;
+        sCtx.shadowColor = p.color;
+        sCtx.shadowBlur = 8;
         sCtx.beginPath();
-        sCtx.moveTo(0, -p.size);
-        sCtx.lineTo(p.size * 0.65, p.size * 0.75);
-        sCtx.lineTo(0, p.size * 0.35);
-        sCtx.lineTo(-p.size * 0.65, p.size * 0.75);
-        sCtx.closePath();
+        sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         sCtx.fill();
         sCtx.restore();
       });
     } else if (sCtx) {
       sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
     }
-    requestAnimationFrame(animateSwarm);
+    requestAnimationFrame(animateSparks);
   };
-  animateSwarm();
+  animateSparks();
 
-  // 3. PINNED SCROLL-SCRUBBED ARMS-FOLD MORPH + DEPTH PARALLAX
+  // 3. EDITORIAL 3-LAYER DEPTH PARALLAX + STANDING -> ARMS FOLDED SCROLL MORPH
   const heroSec = document.getElementById('home');
-  const heroStage = document.getElementById('heroStage');
   const heroSubject = document.getElementById('heroSubject');
   const poseStand = document.getElementById('poseStand');
   const poseFold = document.getElementById('poseFold');
-  const heroWord = document.getElementById('heroWord');
-  const heroLeft = document.getElementById('heroLeft');
-  const heroRight = document.getElementById('heroRight');
+  const poseLabel = document.getElementById('poseLabel');
+  const heroWordBack = document.getElementById('heroWordBack');
+  const heroWordFront = document.getElementById('heroWordFront');
+  const heroCopy = document.getElementById('heroCopy');
+  const heroGlow = document.getElementById('heroGlow');
   const scrollCue = document.getElementById('scrollCue');
+  const scrollCueTxt = document.getElementById('scrollCueTxt');
 
-  const smoothstep = (edge0, edge1, x) => {
-    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  const smoothstep = (e0, e1, x) => {
+    const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
     return t * t * (3 - 2 * t);
   };
 
   let ticking = false;
-  const applyHeroFold = () => {
+  const applyHeroScroll = () => {
     ticking = false;
-    if (!heroSec || !heroStage || !heroSubject) return;
-    const totalScroll = Math.max(1, heroSec.offsetHeight - window.innerHeight);
-    const p = Math.min(1, Math.max(0, window.scrollY / totalScroll));
+    if (!heroSec || !heroSubject) return;
+    const total = Math.max(1, heroSec.offsetHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / total));
 
-    // Phase 1 (0% -> 14%): Confident standing hero
-    // Phase 2 (14% -> 56%): Silky smooth STANDING -> ARMS FOLDED morph!
+    // Smooth Standing -> Arms Folded morph between 14% and 56% scroll
     const foldT = smoothstep(0.14, 0.56, p);
-    // Phase 3 (80% -> 100%): Graceful depth tuck into About section
+    // Graceful depth exit between 80% and 100%
     const exitT = smoothstep(0.80, 1.0, p);
 
     if (poseStand && poseFold) {
       poseStand.style.opacity = `${1 - foldT}`;
       poseFold.style.opacity = `${foldT}`;
-      // Subtle matched breathing zoom as arms cross for real DSLR camera feel
-      const microScale = 1 + foldT * 0.032;
-      poseStand.style.transform = `scale(${microScale})`;
-      poseFold.style.transform = `scale(${microScale})`;
+      const dolly = 1 + foldT * 0.036;
+      poseStand.style.transform = `scale(${dolly})`;
+      poseFold.style.transform = `scale(${dolly})`;
     }
 
+    if (poseLabel) {
+      poseLabel.textContent = foldT > 0.52 ? '02 / READY TO SHIP' : '01 / INTRODUCING';
+    }
+
+    // TRUE 3-LAYER TEXT x SUBJECT DEPTH SANDWICH PARALLAX
     const isDesktop = window.innerWidth > 1024;
     if (isDesktop) {
-      heroSubject.style.transform = `perspective(1200px) translateY(${exitT * 42}px) rotateX(${exitT * 8}deg) scale(${1 + foldT * 0.03 - exitT * 0.08})`;
+      if (heroWordBack) {
+        // Back massive word rises softly behind shoulders
+        heroWordBack.style.transform = `translateX(-50%) translateY(${-p * 42}px) scale(${1 + foldT * 0.04})`;
+        heroWordBack.style.opacity = `${1 - exitT * 0.85}`;
+      }
+      if (heroWordFront) {
+        // Hollow foreground word glides left across lower suit legs!
+        heroWordFront.style.transform = `translateX(${-p * 110}px)`;
+        heroWordFront.style.opacity = `${1 - exitT * 0.9}`;
+      }
+      heroSubject.style.transform = `perspective(1200px) translateY(${exitT * 36}px) scale(${1 + foldT * 0.025 - exitT * 0.06})`;
       heroSubject.style.opacity = `${1 - exitT * 0.72}`;
-
-      if (heroWord) {
-        heroWord.style.transform = `translateX(-50%) translateY(${p * 64}px) scale(${1 - foldT * 0.04 - exitT * 0.06})`;
-        heroWord.style.opacity = `${1 - exitT * 0.85}`;
+      if (heroCopy) {
+        heroCopy.style.transform = `translateY(${-p * 26 - exitT * 18}px)`;
+        heroCopy.style.opacity = `${1 - exitT * 0.88}`;
       }
-      if (heroLeft) {
-        heroLeft.style.transform = `translateX(${-exitT * 36}px) translateY(${-p * 16}px)`;
-        heroLeft.style.opacity = `${1 - exitT * 0.85}`;
-      }
-      if (heroRight) {
-        heroRight.style.transform = `translateX(${exitT * 36}px) translateY(${-p * 16}px)`;
-        heroRight.style.opacity = `${1 - exitT * 0.85}`;
+      if (heroGlow) {
+        heroGlow.style.opacity = `${1 - exitT * 0.45}`;
       }
     } else {
-      heroSubject.style.transform = `scale(${1 + foldT * 0.02 - exitT * 0.05}) translateY(${exitT * 24}px)`;
-      heroSubject.style.opacity = `${1 - exitT * 0.5}`;
+      heroSubject.style.transform = `scale(${1 + foldT * 0.02 - exitT * 0.04}) translateY(${exitT * 20}px)`;
+      heroSubject.style.opacity = `${1 - exitT * 0.55}`;
     }
 
-    if (scrollCue) {
-      const cueSpan = scrollCue.querySelector('span');
-      if (cueSpan) cueSpan.textContent = foldT > 0.65 ? 'CONTINUE' : 'SCROLL TO FOLD';
+    if (scrollCue && scrollCueTxt) {
+      scrollCueTxt.textContent = foldT > 0.65 ? 'CONTINUE' : 'SCROLL TO FOLD';
       scrollCue.style.opacity = p > 0.86 ? '0' : '1';
     }
   };
@@ -198,12 +190,12 @@
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
-      requestAnimationFrame(applyHeroFold);
+      requestAnimationFrame(applyHeroScroll);
     }
   }, { passive: true });
-  applyHeroFold();
+  applyHeroScroll();
 
-  // 4. STICKY PILL NAVBAR ACTIVE SECTION
+  // 4. ACTIVE PILL NAVBAR
   const navLinks = Array.from(document.querySelectorAll('.pill-link'));
   const sections = ['home', 'about', 'work', 'stack', 'contact']
     .map((id) => document.getElementById(id))
@@ -222,29 +214,23 @@
   );
   sections.forEach((s) => navObs.observe(s));
 
-  // 5. WIREFRAME REVEAL + MINI CURSOR BURST ON SCROLL
-  const revealEls = document.querySelectorAll('.wf-reveal');
+  // 5. SCROLL REVEAL + SUBTLE GOLDEN SPARK
   const revObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && !entry.target.classList.contains('in')) {
-          const el = entry.target;
-          el.classList.add('wf-trace');
-          const rect = el.getBoundingClientRect();
-          if (Math.random() < 0.55) spawnSwarmBurst(4, Math.max(40, Math.min(window.innerHeight - 40, rect.top)));
-          setTimeout(() => {
-            el.classList.add('in');
-            el.classList.remove('wf-trace');
-          }, 90);
-          revObs.unobserve(el);
+          entry.target.classList.add('in');
+          const r = entry.target.getBoundingClientRect();
+          if (Math.random() < 0.4) spawnSparkBurst(3, Math.max(40, Math.min(window.innerHeight - 40, r.top)));
+          revObs.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.14 }
   );
-  revealEls.forEach((el) => revObs.observe(el));
+  document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
 
-  // 6. ANIMATED KPI COUNTER (93.75%)
+  // 6. ANIMATED 93.75% COUNTER
   const countEl = document.getElementById('countStat');
   if (countEl) {
     let counted = false;
@@ -253,7 +239,7 @@
         counted = true;
         const target = 93.75;
         const start = 62.0;
-        const dur = 1200;
+        const dur = 1250;
         const t0 = performance.now();
         const step = (now) => {
           const t = Math.min(1, (now - t0) / dur);
@@ -268,7 +254,7 @@
     cObs.observe(countEl);
   }
 
-  // 7. 3D MULTICOLORED CURSOR-PARTICLE SPHERE (CONTACT SECTION)
+  // 7. 3D WARM GOLD / COPPER / IVORY PARTICLE SPHERE
   const spCanvas = document.getElementById('sphere-canvas');
   if (spCanvas) {
     const ctx = spCanvas.getContext('2d');
@@ -276,8 +262,8 @@
     const H = spCanvas.height;
     const cx = W / 2;
     const cy = H / 2;
-    const R = 162;
-    const N = 84;
+    const R = 160;
+    const N = 92;
     const pts = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < N; i++) {
@@ -289,29 +275,28 @@
         y,
         z: Math.sin(theta) * rad,
         color: COLORS[i % COLORS.length],
-        size: 4.5 + (i % 4) * 1.4,
+        size: 3.0 + (i % 4) * 1.1,
       });
     }
     let rotY = 0;
-    let rotX = 0.28;
-    let targetX = 0.28;
+    let rotX = 0.25;
+    let targetX = 0.25;
     spCanvas.addEventListener('mousemove', (e) => {
       const rect = spCanvas.getBoundingClientRect();
       targetX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.9;
     });
     const drawSphere = () => {
       ctx.clearRect(0, 0, W, H);
-      // Faint core crimson aura
-      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, R + 36);
-      g.addColorStop(0, 'rgba(255,46,46,0.22)');
-      g.addColorStop(0.65, 'rgba(220,38,38,0.06)');
+      const g = ctx.createRadialGradient(cx, cy, 12, cx, cy, R + 38);
+      g.addColorStop(0, 'rgba(230, 169, 82, 0.24)');
+      g.addColorStop(0.65, 'rgba(217, 119, 54, 0.06)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(cx, cy, R + 36, 0, Math.PI * 2);
+      ctx.arc(cx, cy, R + 38, 0, Math.PI * 2);
       ctx.fill();
 
-      rotY += 0.008;
+      rotY += 0.0065;
       rotX += (targetX - rotX) * 0.04;
       const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
@@ -326,19 +311,14 @@
       }).sort((a, b) => a.z - b.z);
 
       projected.forEach((p) => {
-        const alpha = 0.25 + (p.z + 1) * 0.375;
+        const alpha = 0.22 + (p.z + 1) * 0.39;
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.translate(p.sx, p.sy);
-        ctx.rotate(Math.atan2(p.sy - cy, p.sx - cx) + Math.PI / 2);
         ctx.fillStyle = p.color;
-        const sz = p.size * p.scale;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = p.z > 0.2 ? 8 : 0;
         ctx.beginPath();
-        ctx.moveTo(0, -sz);
-        ctx.lineTo(sz * 0.65, sz * 0.72);
-        ctx.lineTo(0, sz * 0.35);
-        ctx.lineTo(-sz * 0.65, sz * 0.72);
-        ctx.closePath();
+        ctx.arc(p.sx, p.sy, p.size * p.scale, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       });
@@ -347,7 +327,7 @@
     drawSphere();
   }
 
-  // 8. COPY EMAIL BUTTON
+  // 8. COPY EMAIL
   const copyBtn = document.getElementById('copyEmail');
   const copyTag = document.getElementById('copyTag');
   if (copyBtn && copyTag) {
