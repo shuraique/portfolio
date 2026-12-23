@@ -112,103 +112,59 @@
   };
   animateSparks();
 
-  // 3. EDITORIAL 3-LAYER DEPTH PARALLAX + STANDING -> ARMS FOLDED SCROLL MORPH
+  // 3. CRISP 3-LAYER EDITORIAL PARALLAX (ALL-TIME ARMS-FOLDED HERO — ZERO GHOSTING)
   const heroSec = document.getElementById('home');
   const heroSubject = document.getElementById('heroSubject');
-  const poseStand = document.getElementById('poseStand');
-  const poseFold = document.getElementById('poseFold');
-  const poseLabel = document.getElementById('poseLabel');
   const heroWordBack = document.getElementById('heroWordBack');
   const heroWordFront = document.getElementById('heroWordFront');
   const heroCopy = document.getElementById('heroCopy');
   const heroGlow = document.getElementById('heroGlow');
   const scrollCue = document.getElementById('scrollCue');
-  const scrollCueTxt = document.getElementById('scrollCueTxt');
-
-  const smoothstep = (e0, e1, x) => {
-    const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
-    return t * t * (3 - 2 * t);
-  };
 
   let ticking = false;
-  const applyHeroScroll = () => {
+  const applyHeroParallax = () => {
     ticking = false;
     if (!heroSec || !heroSubject) return;
-    const total = Math.max(1, heroSec.offsetHeight - window.innerHeight);
-    const p = Math.min(1, Math.max(0, window.scrollY / total));
-
-    // Smooth Standing -> Arms Folded morph between 14% and 56% scroll
-    const foldT = smoothstep(0.14, 0.56, p);
-    // Graceful depth exit between 80% and 100%
-    const exitT = smoothstep(0.80, 1.0, p);
-
-    if (poseStand && poseFold) {
-      poseStand.style.opacity = `${1 - foldT}`;
-      poseFold.style.opacity = `${foldT}`;
-      const dolly = 1 + foldT * 0.036;
-      poseStand.style.transform = `scale(${dolly})`;
-      poseFold.style.transform = `scale(${dolly})`;
-    }
-
-    if (poseLabel) {
-      poseLabel.textContent = foldT > 0.52 ? '02 / READY TO SHIP' : '01 / INTRODUCING';
-    }
-
-    // TRUE 3-LAYER TEXT x SUBJECT DEPTH SANDWICH PARALLAX
+    const vh = Math.max(1, window.innerHeight || 800);
+    const p = Math.min(1, Math.max(0, window.scrollY / vh));
     const isDesktop = window.innerWidth > 1024;
+
     if (isDesktop) {
       if (heroWordBack) {
-        // Back massive word rises softly behind shoulders
-        heroWordBack.style.transform = `translateX(-50%) translateY(${-p * 42}px) scale(${1 + foldT * 0.04})`;
-        heroWordBack.style.opacity = `${1 - exitT * 0.85}`;
+        heroWordBack.style.transform = `translateX(-50%) translateY(${p * 72}px)`;
+        heroWordBack.style.opacity = `${1 - p * 0.75}`;
       }
       if (heroWordFront) {
-        // Hollow foreground word glides gently left without colliding with scroll cue
-        heroWordFront.style.transform = `translateX(${-p * 68}px)`;
-        heroWordFront.style.opacity = `${1 - exitT * 0.9}`;
+        heroWordFront.style.transform = `translateX(${-p * 64}px)`;
+        heroWordFront.style.opacity = `${1 - p * 0.85}`;
       }
-      heroSubject.style.transform = `perspective(1200px) translateY(${exitT * 36}px) scale(${1 + foldT * 0.025 - exitT * 0.06})`;
-      heroSubject.style.opacity = `${1 - exitT * 0.72}`;
+      heroSubject.style.transform = `translateY(${p * 42}px) scale(${1 - p * 0.04})`;
+      heroSubject.style.opacity = `${1 - p * 0.45}`;
       if (heroCopy) {
-        heroCopy.style.transform = `translateY(${-p * 22 - exitT * 16}px)`;
-        heroCopy.style.opacity = `${1 - exitT * 0.88}`;
+        heroCopy.style.transform = `translateY(${-p * 34}px)`;
+        heroCopy.style.opacity = `${1 - p * 0.78}`;
       }
-      if (heroGlow) {
-        heroGlow.style.opacity = `${1 - exitT * 0.45}`;
-      }
+      if (heroGlow) heroGlow.style.opacity = `${1 - p * 0.35}`;
     } else {
-      // Reset desktop inline transforms cleanly (fixes desktop->mobile resize bug)
-      if (heroWordBack) {
-        heroWordBack.style.transform = 'translateX(-50%)';
-        heroWordBack.style.opacity = `${1 - exitT * 0.75}`;
-      }
-      if (heroWordFront) {
-        heroWordFront.style.transform = '';
-        heroWordFront.style.opacity = '';
-      }
-      if (heroCopy) {
-        heroCopy.style.transform = '';
-        heroCopy.style.opacity = `${1 - exitT * 0.55}`;
-      }
+      if (heroWordBack) { heroWordBack.style.transform = 'translateX(-50%)'; heroWordBack.style.opacity = ''; }
+      if (heroWordFront) { heroWordFront.style.transform = ''; heroWordFront.style.opacity = ''; }
+      if (heroCopy) { heroCopy.style.transform = ''; heroCopy.style.opacity = ''; }
       if (heroGlow) heroGlow.style.opacity = '';
-      heroSubject.style.transform = `scale(${1 + foldT * 0.02 - exitT * 0.04})`;
-      heroSubject.style.opacity = `${1 - exitT * 0.5}`;
+      heroSubject.style.transform = '';
+      heroSubject.style.opacity = '';
     }
 
-    if (scrollCue && scrollCueTxt) {
-      scrollCueTxt.textContent = foldT > 0.65 ? 'CONTINUE' : 'SCROLL TO FOLD';
-      scrollCue.style.opacity = p > 0.86 ? '0' : '1';
-    }
+    if (scrollCue) scrollCue.style.opacity = p > 0.14 ? '0' : '1';
   };
 
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
-      requestAnimationFrame(applyHeroScroll);
+      requestAnimationFrame(applyHeroParallax);
     }
   }, { passive: true });
-  window.addEventListener('resize', applyHeroScroll);
-  applyHeroScroll();
+  window.addEventListener('resize', applyHeroParallax);
+  applyHeroParallax();
 
   // 4. ACTIVE PILL NAVBAR
   const navLinks = Array.from(document.querySelectorAll('.pill-link'));
