@@ -13,9 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=liquid1" />
+  <link rel="stylesheet" href="styles.css?v=final1" />
 </head>
 <body>
+  <!-- MOLTEN GOLD TOP SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- WARM FILM GRAIN TEXTURE -->
   <div class="grain" aria-hidden="true"></div>
 
@@ -51,6 +54,9 @@
     <a class="pill-link" href="#work" data-sec="work">Work</a>
     <a class="pill-link" href="#stack" data-sec="stack">Stack</a>
     <a class="pill-link" href="#contact" data-sec="contact">Contact</a>
+    <button class="pill-cmd" id="openCmd" type="button" title="Quick Menu (Ctrl+K)" aria-label="Open quick command palette">
+      <span>⌘K</span>
+    </button>
   </nav>
 
   <!-- EDITORIAL HERO: 3-LAYER TEXT x SUBJECT DEPTH SANDWICH + ARMS-FOLDED SCROLL MORPH -->
@@ -259,7 +265,10 @@
         <div class="wf-metric">
           <strong>0.9244</strong>
           <span>DME ROC-AUC</span>
-          <em>View Repo ↗</em>
+          <div class="wf-cta-row">
+            <em>View Repo ↗</em>
+            <button class="case-btn" type="button" data-case="retinaxai">Case Study</button>
+          </div>
         </div>
       </a>
 
@@ -277,6 +286,7 @@
           <div class="wr-right">
             <strong>LIVE SITE</strong>
             <span>creamishglow.com ↗</span>
+            <button class="case-btn" type="button" data-case="creamish">Case Study</button>
           </div>
         </a>
 
@@ -292,6 +302,7 @@
           <div class="wr-right">
             <strong>LIVE SITE</strong>
             <span>koreanglowbeauty.in ↗</span>
+            <button class="case-btn" type="button" data-case="koreanglow">Case Study</button>
           </div>
         </a>
 
@@ -307,6 +318,7 @@
           <div class="wr-right">
             <strong>FULL-STACK</strong>
             <span>View Repo ↗</span>
+            <button class="case-btn" type="button" data-case="ilms">Case Study</button>
           </div>
         </a>
 
@@ -322,6 +334,7 @@
           <div class="wr-right">
             <strong>SOLO</strong>
             <span>View Repo ↗</span>
+            <button class="case-btn" type="button" data-case="facevault">Case Study</button>
           </div>
         </a>
       </div>
@@ -494,13 +507,12 @@
             <a href="https://www.linkedin.com/in/shuraiq-ahmed" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="mailto:shuraiqak2005@gmail.com">Email ↗</a>
             <a href="assets/Shuraique-Ahmed-Kamal-CV.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
-            <a href="https://creamishglow.com/" target="_blank" rel="noopener">Creamish Glow ↗</a>
-            <a href="https://koreanglowbeauty.in/" target="_blank" rel="noopener">KoreanGlow ↗</a>
+            <button type="button" class="pill-btn-copy" id="copyBrief">Copy Recruiter Brief</button>
           </div>
         </div>
 
         <div class="contact-right reveal">
-          <div class="sphere-stage" id="sphereStage" aria-label="Interactive 3D warm gold particle sphere with arms-folded portrait">
+          <div class="sphere-stage" id="sphereStage" aria-label="Liquid gold medallion with arms-folded portrait">
             <canvas id="sphere-back" width="460" height="460" aria-hidden="true"></canvas>
             <div class="sphere-portrait">
               <img src="assets/hero-arms-folded-hd.png?v=real1" alt="Shuraique Ahmed Kamal — Arms folded" loading="lazy" />
@@ -508,7 +520,7 @@
             <div class="sphere-halo" aria-hidden="true"></div>
             <canvas id="sphere-canvas" width="460" height="460" aria-hidden="true"></canvas>
           </div>
-          <span class="sphere-cap">READY TO SHIP · BENGALURU / REMOTE</span>
+          <span class="sphere-cap">READY TO SHIP · BENGALURU &nbsp;·&nbsp; <strong id="istClock">IST</strong></span>
         </div>
       </div>
     </section>
@@ -524,6 +536,51 @@
     </div>
   </footer>
 
-  <script src="script.js?v=liquid1"></script>
+  <!-- COMMAND PALETTE (CTRL+K / ⌘K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation and actions">
+      <div class="cmd-head">
+        <span>Quick Actions</span>
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList">
+        <button type="button" data-cmd="scroll:#about"><span>Go to <strong>01 — About</strong></span><em>Jump</em></button>
+        <button type="button" data-cmd="scroll:#work"><span>Go to <strong>02 — Selected Work</strong></span><em>Jump</em></button>
+        <button type="button" data-cmd="scroll:#stack"><span>Go to <strong>04 — Toolkit</strong></span><em>Jump</em></button>
+        <button type="button" data-cmd="scroll:#contact"><span>Go to <strong>05 — Contact</strong></span><em>Jump</em></button>
+        <button type="button" data-cmd="open:assets/Shuraique-Ahmed-Kamal-CV.pdf"><span><strong>Download Resume PDF</strong></span><em>CV ↗</em></button>
+        <button type="button" data-cmd="open:https://www.linkedin.com/in/shuraiq-ahmed"><span>Open <strong>LinkedIn</strong></span><em>External ↗</em></button>
+        <button type="button" data-cmd="open:https://github.com/shuraique"><span>Open <strong>GitHub Profile</strong></span><em>External ↗</em></button>
+        <button type="button" data-cmd="copy-email"><span>Copy Email <strong>shuraiqak2005@gmail.com</strong></span><em>Copy</em></button>
+        <button type="button" data-cmd="copy-brief"><span>Copy <strong>Recruiter Brief</strong> (Slack / HR note)</span><em>Copy</em></button>
+        <button type="button" data-cmd="replay"><span><strong>Replay Live Wireframe Build</strong></span><em>↻</em></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY DOSSIER DRAWER -->
+  <div class="case-backdrop" id="caseBackdrop" hidden>
+    <aside class="case-drawer" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+      <button type="button" class="case-close" id="caseClose" aria-label="Close case study">✕</button>
+      <span class="meta-idx" id="caseMeta">CASE STUDY</span>
+      <h3 class="case-title" id="caseTitle">Project</h3>
+      <div class="case-metrics" id="caseMetrics"></div>
+      <div class="case-block">
+        <h4>Overview &amp; Problem</h4>
+        <p id="caseProblem"></p>
+      </div>
+      <div class="case-block">
+        <h4>Engineering &amp; Architecture</h4>
+        <ul id="caseBullets"></ul>
+      </div>
+      <div class="case-block">
+        <h4>Stack</h4>
+        <div class="tool-pills" id="caseStack"></div>
+      </div>
+      <div class="case-actions" id="caseActions"></div>
+    </aside>
+  </div>
+
+  <script src="script.js?v=final1"></script>
 </body>
 </html>

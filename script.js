@@ -717,4 +717,215 @@
     const el = document.querySelector(t.sec);
     if (el) secObs.observe(el);
   });
+
+  // 11. TOP MOLTEN-GOLD SCROLL PROGRESS BAR
+  const progressBar = document.getElementById('scrollProgress');
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progressBar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // 12. MOUSE-TRACKING WARM SPOTLIGHT ON CARDS
+  document.querySelectorAll('.work-featured, .work-row, .pillar-card, .tool-card, .af-row').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // 13. LIVE BENGALURU (IST) CLOCK
+  const clockEl = document.getElementById('istClock');
+  const tickClock = () => {
+    if (!clockEl) return;
+    try {
+      const fmt = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date());
+      clockEl.textContent = `${fmt.toUpperCase()} IST`;
+    } catch {
+      clockEl.textContent = 'IST';
+    }
+  };
+  tickClock();
+  setInterval(tickClock, 30000);
+
+  // 14. RECRUITER BRIEF ONE-CLICK COPY
+  const RECRUITER_BRIEF =
+    'Shuraique Ahmed Kamal — Software & Full-Stack Developer | AI, Data Science & Applied Security\n' +
+    'Location: Bengaluru, India (Open to Remote) | B.E. CSE (Data Science), AITM (VTU, 2023–2027, 7.5 CGPA)\n' +
+    'Highlights: 2 live Razorpay+Shiprocket stores (creamishglow.com, koreanglowbeauty.in), RetinaXAI (0.9244 ROC-AUC), ILMS, Face Vault.\n' +
+    'Email: shuraiqak2005@gmail.com | Portfolio: https://shuraique.github.io/portfolio/ | GitHub: https://github.com/shuraique | LinkedIn: https://www.linkedin.com/in/shuraiq-ahmed';
+
+  const copyText = (text, onDone) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(() => {});
+    }
+  };
+  const briefBtn = document.getElementById('copyBrief');
+  if (briefBtn) {
+    briefBtn.addEventListener('click', () => {
+      copyText(RECRUITER_BRIEF, () => {
+        const orig = briefBtn.textContent;
+        briefBtn.textContent = 'Brief Copied ✓';
+        spawnSparkBurst(10);
+        setTimeout(() => (briefBtn.textContent = orig), 2200);
+      });
+    });
+  }
+
+  // 15. COMMAND PALETTE (CTRL+K / ⌘K)
+  const cmdBackdrop = document.getElementById('cmdBackdrop');
+  const openCmd = document.getElementById('openCmd');
+  const toggleCmd = (show) => {
+    if (!cmdBackdrop) return;
+    cmdBackdrop.hidden = !show;
+  };
+  if (openCmd) openCmd.addEventListener('click', () => toggleCmd(true));
+  if (cmdBackdrop) {
+    cmdBackdrop.addEventListener('click', (e) => {
+      if (e.target === cmdBackdrop) toggleCmd(false);
+    });
+    cmdBackdrop.querySelectorAll('[data-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.cmd || '';
+        toggleCmd(false);
+        if (act.startsWith('scroll:')) {
+          const el = document.querySelector(act.slice(7));
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else if (act.startsWith('open:')) {
+          window.open(act.slice(5), '_blank', 'noopener');
+        } else if (act === 'copy-email') {
+          copyText('shuraiqak2005@gmail.com', () => spawnSparkBurst(8));
+        } else if (act === 'copy-brief') {
+          copyText(RECRUITER_BRIEF, () => spawnSparkBurst(12));
+        } else if (act === 'replay') {
+          runSwarmBuilder(true);
+        }
+      });
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      toggleCmd(cmdBackdrop ? cmdBackdrop.hidden : false);
+    } else if (e.key === 'Escape') {
+      toggleCmd(false);
+      closeCase();
+    }
+  });
+
+  // 16. INTERACTIVE CASE STUDY DOSSIER DRAWER
+  const CASES = {
+    retinaxai: {
+      meta: 'CASE STUDY · EXPLAINABLE AI',
+      title: 'RetinaXAI',
+      metrics: ['0.9244 DME ROC-AUC', '85.76% Accuracy', '93.75% ≥G3 Recall', '6/6 Tests Passed'],
+      problem: 'Diabetic Retinopathy and Macular Edema require rapid screening, yet black-box predictions lack clinician trust and fail to guide follow-up triage.',
+      bullets: [
+        'Engineered a multi-task EfficientNet-B3 model with Ben Graham normalization, class-weighted CrossEntropy (5-grade DR), and BCEWithLogits (binary DME) trained on 1,548 IDRiD scans (1,053 / 186 / 309).',
+        'Integrated 4-panel Grad-CAM overlays, a non-retinal input gatekeeper (R/B ≥ 1.35), configurable screening thresholds, and 6-language UI including RTL Arabic & Urdu.',
+        'Delivered automated clinical follow-up recommendations and passed 6/6 automated verification checks.',
+      ],
+      stack: ['PyTorch', 'timm', 'EfficientNet-B3', 'Grad-CAM', 'CLAHE', 'OpenCV', 'Streamlit', 'Flask'],
+      links: [{ label: 'View GitHub Repo ↗', href: 'https://github.com/shuraique/RetinaXAI', primary: true }],
+    },
+    creamish: {
+      meta: 'CASE STUDY · LIVE E-COMMERCE',
+      title: 'Creamish Glow',
+      metrics: ['Live Commercial Store', 'Razorpay Verified', 'Auto Admin Labels', 'Order Email Flow'],
+      problem: 'Direct-to-consumer skincare stores lose hours manually generating courier labels, confirming orders, and reconciling payment statuses.',
+      bullets: [
+        'Designed and shipped a fast, responsive live storefront (creamishglow.com) handling catalog discovery, cart management, and checkout.',
+        'Integrated Razorpay payment verification and Shiprocket APIs to automate shipment creation, tracking, and instant shipping-label delivery directly to admin.',
+        'Implemented automated transactional order emails keeping both customers and store operators updated in real time.',
+      ],
+      stack: ['HTML5', 'CSS3', 'Tailwind CSS', 'Node.js', 'Razorpay', 'Shiprocket', 'Email Automation'],
+      links: [
+        { label: 'Visit Live Store ↗', href: 'https://creamishglow.com/', primary: true },
+        { label: 'Showcase Repo ↗', href: 'https://github.com/shuraique/creamish-glow' },
+      ],
+    },
+    koreanglow: {
+      meta: 'CASE STUDY · LIVE E-COMMERCE',
+      title: 'KoreanGlow Beauty',
+      metrics: ['Live Commercial Store', 'Razorpay Payments', 'Shiprocket APIs', 'Zero Secret Leaks'],
+      problem: 'Growing beauty brands need a reliable, mobile-first checkout experience backed by automated fulfillment and customer communications.',
+      bullets: [
+        'Built and deployed a production K-beauty storefront (koreanglowbeauty.in) with end-to-end cart, checkout, and order processing.',
+        'Connected Razorpay checkout verification, Shiprocket courier automation with automatic admin shipping labels, and automated order email notifications.',
+        'Kept private store backend & API credentials strictly off public GitHub, publishing a clean showcase repository.',
+      ],
+      stack: ['HTML5', 'CSS3', 'Tailwind CSS', 'Node.js', 'Razorpay', 'Shiprocket', 'Email Automation'],
+      links: [
+        { label: 'Visit Live Store ↗', href: 'https://koreanglowbeauty.in/', primary: true },
+        { label: 'Showcase Repo ↗', href: 'https://github.com/shuraique/koreanglow-beauty' },
+      ],
+    },
+    ilms: {
+      meta: 'CASE STUDY · FULL-STACK WEB APP',
+      title: 'ILMS — Library System',
+      metrics: ['Member / Librarian / Admin', '100 Seeded Books', 'FIFO Queues', 'INR 5/day Fines'],
+      problem: 'Manual library circulation tracking struggles with overdue fine calculation, multi-role permissions, and fair book reservation ordering.',
+      bullets: [
+        'Architected a Flask + SQLite backend paired with a Vite frontend communicating over REST JSON APIs with cookie sessions and CORS origin allow-listing.',
+        'Implemented multi-field search (title, author, category, ISBN), 7-day loan issuing/returns, FIFO reservation queues, and automated overdue fine calculation.',
+        'Built dedicated Member, Librarian (/librarian), and Admin (/admin) operational dashboards with Gunicorn and Pytest setup.',
+      ],
+      stack: ['Python', 'Flask', 'SQLite', 'Vite', 'REST JSON APIs', 'Gunicorn', 'Pytest'],
+      links: [{ label: 'View GitHub Repo ↗', href: 'https://github.com/shuraique/ilms', primary: true }],
+    },
+    facevault: {
+      meta: 'CASE STUDY · SOLO SECURITY BUILD',
+      title: 'Face Vault',
+      metrics: ['Solo End-to-End', 'OpenCV SFace', 'Local Encryption', 'Groq Q&A'],
+      problem: 'Sensitive personal documents often sit unprotected on local drives or get uploaded to third-party cloud lockers.',
+      bullets: [
+        'Built a privacy-first biometric vault entirely end-to-end protecting local files and folders behind face enrollment and OpenCV SFace verification.',
+        'Implemented in-place local encryption with an accessible interface (keyboard controls and reduced-motion support).',
+        'Added a Groq-powered Ask workflow enabling fast Q&A over retrieved document snippets.',
+      ],
+      stack: ['Python', 'Streamlit', 'OpenCV SFace', 'HTML/CSS/JS', 'Groq API'],
+      links: [{ label: 'View GitHub Repo ↗', href: 'https://github.com/shuraique/face-vault', primary: true }],
+    },
+  };
+
+  const caseBackdrop = document.getElementById('caseBackdrop');
+  const caseClose = document.getElementById('caseClose');
+  function closeCase() {
+    if (caseBackdrop) caseBackdrop.hidden = true;
+  }
+  function openCase(key) {
+    const c = CASES[key];
+    if (!c || !caseBackdrop) return;
+    document.getElementById('caseMeta').textContent = c.meta;
+    document.getElementById('caseTitle').textContent = c.title;
+    document.getElementById('caseProblem').textContent = c.problem;
+    document.getElementById('caseMetrics').innerHTML = c.metrics.map((m) => `<span>${m}</span>`).join('');
+    document.getElementById('caseBullets').innerHTML = c.bullets.map((b) => `<li>${b}</li>`).join('');
+    document.getElementById('caseStack').innerHTML = c.stack.map((s) => `<span>${s}</span>`).join('');
+    document.getElementById('caseActions').innerHTML = c.links
+      .map((l) => `<a class="${l.primary ? 'btn-gold' : 'btn-line'}" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`)
+      .join('');
+    caseBackdrop.hidden = false;
+  }
+  if (caseClose) caseClose.addEventListener('click', closeCase);
+  if (caseBackdrop) {
+    caseBackdrop.addEventListener('click', (e) => {
+      if (e.target === caseBackdrop) closeCase();
+    });
+  }
+  document.querySelectorAll('.case-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCase(btn.dataset.case);
+    });
+  });
 })();
