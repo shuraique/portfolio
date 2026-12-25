@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=gold3" />
+  <link rel="stylesheet" href="styles.css?v=swarm1" />
 </head>
 <body>
   <!-- WARM FILM GRAIN TEXTURE -->
@@ -27,6 +27,15 @@
     </div>
     <p class="preloader-label">CRAFTING EXPERIENCE</p>
   </div>
+
+  <!-- FIGMA / SWARM LIVE WIREFRAME BUILD OVERLAY -->
+  <div id="builder-overlay" aria-hidden="true"></div>
+
+  <!-- REPLAY BUILD PILL -->
+  <button id="replayBuild" class="replay-pill" type="button" title="Replay live wireframe build animation">
+    <span class="rp-icon">↻</span>
+    <span>Replay Build</span>
+  </button>
 
   <!-- FLOATING WARM AMBER SPARK OVERLAY -->
   <canvas id="swarm-canvas" aria-hidden="true"></canvas>
@@ -82,17 +91,17 @@
 
           <div class="hero-metrics">
             <div class="hm">
-              <strong>02</strong>
+              <strong data-hero-target="2" data-hero-fmt="pad">02</strong>
               <span>Live Stores</span>
             </div>
             <div class="hm-sep"></div>
             <div class="hm">
-              <strong>0.92</strong>
+              <strong data-hero-target="0.92" data-hero-fmt="dec">0.92</strong>
               <span>DME ROC-AUC</span>
             </div>
             <div class="hm-sep"></div>
             <div class="hm">
-              <strong>05</strong>
+              <strong data-hero-target="5" data-hero-fmt="pad">05</strong>
               <span>Systems Built</span>
             </div>
           </div>
@@ -481,6 +490,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=gold3"></script>
+  <script src="script.js?v=swarm1"></script>
 </body>
 </html>
