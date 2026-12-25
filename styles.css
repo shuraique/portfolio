@@ -1017,17 +1017,17 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
 }
 .manifesto-bg-pose img {
-  height: 145%;
+  height: 122%;
   width: auto;
   max-width: none;
   object-fit: contain;
-  opacity: 0.22;
-  filter: sepia(0.28) contrast(1.06) brightness(0.92);
-  transform: translate(-2%, -3%);
+  opacity: 0.24;
+  filter: sepia(0.24) contrast(1.06) brightness(0.95);
+  transform: translate(0%, 2%);
   -webkit-mask-image:
-    radial-gradient(ellipse 58% 68% at 50% 38%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+    radial-gradient(ellipse 58% 68% at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 56%, rgba(0,0,0,0) 100%);
   mask-image:
-    radial-gradient(ellipse 58% 68% at 50% 38%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+    radial-gradient(ellipse 58% 68% at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 56%, rgba(0,0,0,0) 100%);
 }
 .manifesto-grid {
   position: relative;
@@ -1506,9 +1506,9 @@ img { display: block; max-width: 100%; }
     position: relative;
   }
   .pose-stack {
-    width: min(290px, 72vw);
+    width: min(210px, 56vw);
     height: auto;
-    aspect-ratio: 842 / 1600;
+    aspect-ratio: 632 / 2048;
     display: block;
     position: relative;
   }
