@@ -443,7 +443,9 @@ img { display: block; max-width: 100%; }
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  height: min(92vh, 880px);
+  height: calc(100vh - 86px);
+  max-height: 840px;
+  min-height: 0;
   transform-origin: center bottom;
   will-change: transform, opacity;
   z-index: 4;
@@ -451,13 +453,24 @@ img { display: block; max-width: 100%; }
 .pose-stack {
   position: relative;
   height: 100%;
+  width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  min-height: 0;
+}
+.pose-stack picture {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
 }
 .hero-subject-img {
   height: 100%;
   width: auto;
+  max-height: 100%;
   max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
