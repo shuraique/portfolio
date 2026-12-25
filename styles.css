@@ -1187,10 +1187,58 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
   align-items: center;
 }
-#sphere-canvas {
-  width: min(420px, 100%);
-  height: auto;
+.sphere-stage {
+  position: relative;
+  width: min(440px, 92vw);
   aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+#sphere-back,
+#sphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#sphere-back { z-index: 1; }
+#sphere-canvas { z-index: 4; cursor: grab; }
+.sphere-portrait {
+  position: relative;
+  z-index: 2;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(230, 169, 82, 0.34);
+  background: radial-gradient(circle at 50% 35%, rgba(230, 169, 82, 0.22), rgba(22, 17, 13, 0.92) 72%);
+  box-shadow:
+    0 0 60px rgba(230, 169, 82, 0.22),
+    inset 0 0 36px rgba(15, 13, 11, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.sphere-portrait img {
+  width: 100%;
+  height: 222%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 0%;
+  transform: translateY(2%);
+  filter: contrast(1.04) saturate(1.02) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%);
+}
+.sphere-halo {
+  position: absolute;
+  z-index: 3;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 215, 155, 0.26);
+  pointer-events: none;
+  animation: slowSpin 38s linear infinite reverse;
 }
 .sphere-cap {
   margin-top: 8px;

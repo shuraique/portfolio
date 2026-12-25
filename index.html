@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=swap2" />
+  <link rel="stylesheet" href="styles.css?v=sphere1" />
 </head>
 <body>
   <!-- WARM FILM GRAIN TEXTURE -->
@@ -389,11 +389,8 @@
       </div>
     </section>
 
-    <!-- MANIFESTO + AMBIENT ARMS-FOLDED BACKGROUND WATERMARK + WARM GOLD/COPPER QUOTE CARD -->
+    <!-- MANIFESTO + WARM GOLD/COPPER QUOTE CARD -->
     <section class="section manifesto">
-      <div class="manifesto-bg-pose" aria-hidden="true">
-        <img src="assets/hero-arms-folded-hd.png?v=real1" alt="" loading="lazy" />
-      </div>
       <div class="container manifesto-grid">
         <div class="reveal">
           <span class="meta-idx">PHILOSOPHY</span>
@@ -503,7 +500,14 @@
         </div>
 
         <div class="contact-right reveal">
-          <canvas id="sphere-canvas" width="460" height="460" aria-label="Interactive warm gold 3D particle sphere"></canvas>
+          <div class="sphere-stage" id="sphereStage" aria-label="Interactive 3D warm gold particle sphere with arms-folded portrait">
+            <canvas id="sphere-back" width="460" height="460" aria-hidden="true"></canvas>
+            <div class="sphere-portrait">
+              <img src="assets/hero-arms-folded-hd.png?v=real1" alt="Shuraique Ahmed Kamal — Arms folded" loading="lazy" />
+            </div>
+            <div class="sphere-halo" aria-hidden="true"></div>
+            <canvas id="sphere-canvas" width="460" height="460" aria-hidden="true"></canvas>
+          </div>
           <span class="sphere-cap">READY TO SHIP · BENGALURU / REMOTE</span>
         </div>
       </div>
@@ -520,6 +524,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=swarm2"></script>
+  <script src="script.js?v=sphere1"></script>
 </body>
 </html>

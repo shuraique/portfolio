@@ -232,16 +232,18 @@
     cObs.observe(countEl);
   }
 
-  // 7. 3D WARM GOLD / COPPER / IVORY PARTICLE SPHERE
-  const spCanvas = document.getElementById('sphere-canvas');
-  if (spCanvas) {
-    const ctx = spCanvas.getContext('2d');
-    const W = spCanvas.width;
-    const H = spCanvas.height;
+  // 7. TRUE 3D SPLIT-DEPTH PARTICLE SPHERE (ORBITING BEHIND + IN FRONT OF ARMS-FOLDED PORTRAIT!)
+  const spFront = document.getElementById('sphere-canvas');
+  const spBack = document.getElementById('sphere-back');
+  if (spFront) {
+    const fCtx = spFront.getContext('2d');
+    const bCtx = spBack ? spBack.getContext('2d') : null;
+    const W = spFront.width;
+    const H = spFront.height;
     const cx = W / 2;
     const cy = H / 2;
-    const R = 160;
-    const N = 92;
+    const R = 176;
+    const N = 86;
     const pts = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < N; i++) {
@@ -257,22 +259,39 @@
       });
     }
     let rotY = 0;
-    let rotX = 0.25;
-    let targetX = 0.25;
-    spCanvas.addEventListener('mousemove', (e) => {
-      const rect = spCanvas.getBoundingClientRect();
-      targetX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.9;
+    let rotX = 0.22;
+    let targetX = 0.22;
+    spFront.addEventListener('mousemove', (e) => {
+      const rect = spFront.getBoundingClientRect();
+      targetX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.85;
     });
-    const drawSphere = () => {
-      ctx.clearRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(cx, cy, 12, cx, cy, R + 38);
-      g.addColorStop(0, 'rgba(230, 169, 82, 0.24)');
-      g.addColorStop(0.65, 'rgba(217, 119, 54, 0.06)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
+
+    const drawParticle = (ctx, p) => {
+      const alpha = 0.24 + (p.z + 1) * 0.38;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = p.z > 0.15 ? 9 : 4;
       ctx.beginPath();
-      ctx.arc(cx, cy, R + 38, 0, Math.PI * 2);
+      ctx.arc(p.sx, p.sy, p.size * p.scale, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
+    };
+
+    const drawSphere = () => {
+      fCtx.clearRect(0, 0, W, H);
+      if (bCtx) {
+        bCtx.clearRect(0, 0, W, H);
+        const g = bCtx.createRadialGradient(cx, cy, 24, cx, cy, R + 42);
+        g.addColorStop(0, 'rgba(230, 169, 82, 0.28)');
+        g.addColorStop(0.58, 'rgba(217, 119, 54, 0.10)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        bCtx.fillStyle = g;
+        bCtx.beginPath();
+        bCtx.arc(cx, cy, R + 42, 0, Math.PI * 2);
+        bCtx.fill();
+      }
 
       rotY += 0.0065;
       rotX += (targetX - rotX) * 0.04;
@@ -289,16 +308,8 @@
       }).sort((a, b) => a.z - b.z);
 
       projected.forEach((p) => {
-        const alpha = 0.22 + (p.z + 1) * 0.39;
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = p.z > 0.2 ? 8 : 0;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.size * p.scale, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        if (p.z < 0 && bCtx) drawParticle(bCtx, p);
+        else drawParticle(fCtx, p);
       });
       requestAnimationFrame(drawSphere);
     };
