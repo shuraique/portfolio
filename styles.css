@@ -997,8 +997,41 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
-/* MANIFESTO + WARM GOLD/COPPER QUOTE CARD */
+/* MANIFESTO + SUBTLE ARMS-FOLDED AMBIENT BACKGROUND + WARM GOLD/COPPER QUOTE CARD */
+.manifesto {
+  position: relative;
+  overflow: hidden;
+  padding: 132px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(230, 169, 82, 0.08), transparent 72%), var(--bg-deep);
+}
+.manifesto-bg-pose {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.manifesto-bg-pose img {
+  height: 145%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0.22;
+  filter: sepia(0.28) contrast(1.06) brightness(0.92);
+  transform: translate(-2%, -3%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 58% 68% at 50% 38%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+  mask-image:
+    radial-gradient(ellipse 58% 68% at 50% 38%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+}
 .manifesto-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 48px;
