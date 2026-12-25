@@ -117,14 +117,17 @@
         <!-- LAYER 2 (MIDDLE): RIGHT-WEIGHTED ULTRA-CLEAR FULL-BODY ARMS-FOLDED HERO -->
         <div class="hero-subject-col" id="heroSubject">
           <div class="pose-stack">
-            <img
-              src="assets/hero-confident-style.png?v=brows1"
-              alt="Shuraique Ahmed Kamal — Confident editorial founder portrait"
-              class="hero-subject-img"
-              id="heroFoldImg"
-              decoding="sync"
-              fetchpriority="high"
-            />
+            <picture>
+              <source srcset="assets/hero-confident-uhd.webp?v=uhd1" type="image/webp" />
+              <img
+                src="assets/hero-confident-style.png?v=uhd1"
+                alt="Shuraique Ahmed Kamal — Ultra-HD confident editorial founder portrait"
+                class="hero-subject-img"
+                id="heroFoldImg"
+                decoding="sync"
+                fetchpriority="high"
+              />
+            </picture>
           </div>
           <div class="hero-subject-fade" aria-hidden="true"></div>
 
