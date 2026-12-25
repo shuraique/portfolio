@@ -232,7 +232,7 @@
     cObs.observe(countEl);
   }
 
-  // 7. TRUE 3D SPLIT-DEPTH PARTICLE SPHERE (ORBITING BEHIND + IN FRONT OF ARMS-FOLDED PORTRAIT!)
+  // 7. LIQUID-GOLD ORBITAL MEDALLION (ZERO BUBBLES OVER FACE!)
   const spFront = document.getElementById('sphere-canvas');
   const spBack = document.getElementById('sphere-back');
   if (spFront) {
@@ -242,75 +242,143 @@
     const H = spFront.height;
     const cx = W / 2;
     const cy = H / 2;
-    const R = 176;
-    const N = 86;
+    // Matches CSS .sphere-portrait (width: 68% -> radius = 0.34 * W = 156.4px)
+    const portraitR = W * 0.34;
+    const outerR = W * 0.43;
+
+    // Soft ambient particles orbit STRICTLY in the outer ring BEHIND the medallion (never touch face!)
+    const N = 46;
     const pts = [];
-    const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const rad = Math.sqrt(1 - y * y);
-      const theta = golden * i;
       pts.push({
-        x: Math.cos(theta) * rad,
-        y,
-        z: Math.sin(theta) * rad,
+        angle: (Math.PI * 2 * i) / N + Math.random() * 0.2,
+        ring: portraitR + 22 + Math.random() * 44,
+        speed: (0.002 + Math.random() * 0.0032) * (i % 2 === 0 ? 1 : -1),
         color: COLORS[i % COLORS.length],
-        size: 3.0 + (i % 4) * 1.1,
+        size: 1.8 + (i % 4) * 1.0,
+        phase: Math.random() * Math.PI * 2,
       });
     }
-    let rotY = 0;
-    let rotX = 0.22;
-    let targetX = 0.22;
-    spFront.addEventListener('mousemove', (e) => {
-      const rect = spFront.getBoundingClientRect();
-      targetX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.85;
-    });
 
-    const drawParticle = (ctx, p) => {
-      const alpha = 0.24 + (p.z + 1) * 0.38;
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, alpha);
-      ctx.fillStyle = p.color;
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = p.z > 0.15 ? 9 : 4;
+    let time = 0;
+    let speedBoost = 1;
+    let targetBoost = 1;
+    spFront.addEventListener('mouseenter', () => { targetBoost = 1.65; });
+    spFront.addEventListener('mouseleave', () => { targetBoost = 1; });
+
+    // Helper: organic molten liquid-gold flowing ribbon arc along the medallion border
+    const drawLiquidArc = (ctx, baseR, startAng, arcLen, waveAmp, waveFreq, t, strokeW, isMain) => {
+      const steps = 84;
       ctx.beginPath();
-      ctx.arc(p.sx, p.sy, p.size * p.scale, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const a = startAng + u * arcLen;
+        const ripple =
+          Math.sin(a * waveFreq + t * 2.4) * waveAmp +
+          Math.cos(a * (waveFreq - 2) - t * 1.7) * (waveAmp * 0.45);
+        const rr = baseR + ripple * Math.sin(u * Math.PI);
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      const x0 = cx + Math.cos(startAng) * baseR;
+      const y0 = cy + Math.sin(startAng) * baseR;
+      const x1 = cx + Math.cos(startAng + arcLen) * baseR;
+      const y1 = cy + Math.sin(startAng + arcLen) * baseR;
+      const grad = ctx.createLinearGradient(x0, y0, x1, y1);
+      if (isMain) {
+        grad.addColorStop(0.0, 'rgba(230, 169, 82, 0)');
+        grad.addColorStop(0.28, 'rgba(217, 119, 54, 0.72)');
+        grad.addColorStop(0.65, 'rgba(245, 215, 155, 0.98)');
+        grad.addColorStop(0.88, 'rgba(255, 248, 224, 1)');
+        grad.addColorStop(1.0, 'rgba(230, 169, 82, 0)');
+      } else {
+        grad.addColorStop(0.0, 'rgba(217, 119, 54, 0)');
+        grad.addColorStop(0.45, 'rgba(230, 169, 82, 0.65)');
+        grad.addColorStop(0.85, 'rgba(245, 215, 155, 0.85)');
+        grad.addColorStop(1.0, 'rgba(245, 215, 155, 0)');
+      }
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = strokeW;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = isMain ? 'rgba(245, 200, 110, 0.92)' : 'rgba(217, 119, 54, 0.65)';
+      ctx.shadowBlur = isMain ? 16 : 10;
+      ctx.stroke();
+
+      // Tiny gleaming liquid-gold droplet head at leading tip!
+      if (isMain) {
+        const tipA = startAng + arcLen * 0.88;
+        const tipR = baseR + Math.sin(tipA * waveFreq + t * 2.4) * waveAmp * Math.sin(0.88 * Math.PI);
+        const tx = cx + Math.cos(tipA) * tipR;
+        const ty = cy + Math.sin(tipA) * tipR;
+        ctx.beginPath();
+        ctx.fillStyle = '#fff9e6';
+        ctx.shadowColor = '#f5d79b';
+        ctx.shadowBlur = 18;
+        ctx.arc(tx, ty, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
     };
 
     const drawSphere = () => {
-      fCtx.clearRect(0, 0, W, H);
+      speedBoost += (targetBoost - speedBoost) * 0.05;
+      time += 0.014 * speedBoost;
+
+      // 1. Back layer: soft warm aura + outer orbiting sparks (strictly OUTSIDE portrait circle!)
       if (bCtx) {
         bCtx.clearRect(0, 0, W, H);
-        const g = bCtx.createRadialGradient(cx, cy, 24, cx, cy, R + 42);
-        g.addColorStop(0, 'rgba(230, 169, 82, 0.28)');
-        g.addColorStop(0.58, 'rgba(217, 119, 54, 0.10)');
+        const g = bCtx.createRadialGradient(cx, cy, portraitR * 0.65, cx, cy, outerR + 30);
+        g.addColorStop(0, 'rgba(230, 169, 82, 0.24)');
+        g.addColorStop(0.55, 'rgba(217, 119, 54, 0.11)');
         g.addColorStop(1, 'rgba(0,0,0,0)');
         bCtx.fillStyle = g;
         bCtx.beginPath();
-        bCtx.arc(cx, cy, R + 42, 0, Math.PI * 2);
+        bCtx.arc(cx, cy, outerR + 30, 0, Math.PI * 2);
         bCtx.fill();
+
+        pts.forEach((p) => {
+          p.angle += p.speed * speedBoost;
+          const rWobble = p.ring + Math.sin(time * 1.4 + p.phase) * 5;
+          const sx = cx + Math.cos(p.angle) * rWobble;
+          const sy = cy + Math.sin(p.angle) * rWobble;
+          bCtx.save();
+          bCtx.globalAlpha = 0.28 + 0.35 * (0.5 + 0.5 * Math.sin(time * 2 + p.phase));
+          bCtx.fillStyle = p.color;
+          bCtx.shadowColor = p.color;
+          bCtx.shadowBlur = 8;
+          bCtx.beginPath();
+          bCtx.arc(sx, sy, p.size, 0, Math.PI * 2);
+          bCtx.fill();
+          bCtx.restore();
+        });
       }
 
-      rotY += 0.0065;
-      rotX += (targetX - rotX) * 0.04;
-      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      // 2. Front border layer ONLY: silky molten liquid-gold ring streams around medallion edge (face stays 100% CLEAR!)
+      fCtx.clearRect(0, 0, W, H);
 
-      const projected = pts.map((p) => {
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-        const scale = 420 / (420 - z2 * R);
-        return { sx: cx + x1 * R * scale, sy: cy + y2 * R * scale, z: z2, scale, color: p.color, size: p.size };
-      }).sort((a, b) => a.z - b.z);
+      // Subtle continuous hairline gold ring base
+      fCtx.save();
+      fCtx.beginPath();
+      fCtx.arc(cx, cy, portraitR + 8, 0, Math.PI * 2);
+      fCtx.strokeStyle = 'rgba(230, 169, 82, 0.18)';
+      fCtx.lineWidth = 1.2;
+      fCtx.stroke();
+      fCtx.restore();
 
-      projected.forEach((p) => {
-        if (p.z < 0 && bCtx) drawParticle(bCtx, p);
-        else drawParticle(fCtx, p);
-      });
+      // Primary molten liquid-gold wave stream
+      fCtx.save();
+      drawLiquidArc(fCtx, portraitR + 8, time * 1.15, Math.PI * 1.05, 3.2, 5, time, 3.2, true);
+      fCtx.restore();
+
+      // Counter-flowing secondary champagne-copper liquid stream
+      fCtx.save();
+      drawLiquidArc(fCtx, portraitR + 14, -time * 0.85 + Math.PI, Math.PI * 0.78, 2.4, 4, time + 1.4, 2.0, false);
+      fCtx.restore();
+
       requestAnimationFrame(drawSphere);
     };
     drawSphere();

@@ -1231,14 +1231,7 @@ img { display: block; max-width: 100%; }
   mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%);
 }
 .sphere-halo {
-  position: absolute;
-  z-index: 3;
-  width: 74%;
-  height: 74%;
-  border-radius: 50%;
-  border: 1px dashed rgba(245, 215, 155, 0.26);
-  pointer-events: none;
-  animation: slowSpin 38s linear infinite reverse;
+  display: none;
 }
 .sphere-cap {
   margin-top: 8px;
