@@ -489,4 +489,153 @@
   if (replayBtn) {
     replayBtn.addEventListener('click', () => runSwarmBuilder(true));
   }
+
+  // 10. EVERY-SECTION SCROLL-DRIVEN FIGMA / SWARM BUILDER (DOCUMENT-LOCKED!)
+  const scrollLayer = document.getElementById('scroll-swarm-layer');
+  const sectionCooldown = new WeakMap();
+
+  const SECTION_TARGETS = [
+    { sec: '#about',     items: ['.section-meta', '.about-lead', '.af-row', '.pillar-card'], tags: ['section', 'h2', 'focus', 'card'] },
+    { sec: '#work',      items: ['.work-header', '.work-featured', '.work-row'],             tags: ['header', 'featured', 'project'] },
+    { sec: '#results',   items: ['.results-left', '.big-stat', '.timeline'],                 tags: ['impact', 'metric', 'timeline'] },
+    { sec: '.manifesto', items: ['.display-title', '.quote-tilt'],                            tags: ['headline', 'quote'] },
+    { sec: '#stack',     items: ['.stack-header', '.tool-card'],                             tags: ['section', 'toolkit'] },
+    { sec: '#contact',   items: ['.contact-left', '#sphere-canvas'],                         tags: ['contact', '3d-sphere'] },
+  ];
+
+  function runSectionSwarm(secEl, cfg) {
+    if (!scrollLayer || !secEl) return;
+    const now = performance.now();
+    const last = sectionCooldown.get(secEl) || 0;
+    if (now - last < 2600) return;
+    sectionCooldown.set(secEl, now);
+
+    // Sync overlay height to full document height
+    scrollLayer.style.height = `${document.documentElement.scrollHeight}px`;
+
+    const els = [];
+    cfg.items.forEach((sel, sIdx) => {
+      secEl.querySelectorAll(sel).forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 20 && r.height > 16) {
+          els.push({ el, tag: cfg.tags[sIdx] || 'block', color: AGENTS[(els.length + sIdx) % AGENTS.length].color });
+        }
+      });
+    });
+    // Also support direct match when selector includes section class itself (e.g. .manifesto .display-title)
+    if (els.length === 0) {
+      cfg.items.forEach((sel, sIdx) => {
+        document.querySelectorAll(sel).forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width > 20 && r.height > 16) {
+            els.push({ el, tag: cfg.tags[sIdx] || 'block', color: AGENTS[els.length % AGENTS.length].color });
+          }
+        });
+      });
+    }
+    if (els.length === 0) return;
+
+    // Limit to 7 elements per section burst so animation stays razor-snappy
+    const batch = els.slice(0, 7);
+    const sx = window.scrollX || 0;
+    const sy = window.scrollY || 0;
+
+    const frames = [];
+    const cursors = [];
+
+    // Spawn 3-4 multiplayer cursors near the section edges in document coordinates
+    const curCount = Math.min(4, Math.max(2, batch.length));
+    const secRect = secEl.getBoundingClientRect();
+    for (let i = 0; i < curCount; i++) {
+      const ag = AGENTS[(i + Math.floor(now) % AGENTS.length) % AGENTS.length];
+      const c = document.createElement('div');
+      c.className = 'swarm-cursor abs';
+      c.innerHTML = `${CURSOR_SVG(ag.color)}<span class="swarm-pill" style="background:${ag.color}">${ag.name}</span>`;
+      const startX = i % 2 === 0 ? Math.max(10, secRect.left + sx - 16) : Math.min(document.documentElement.scrollWidth - 80, secRect.right + sx - 40);
+      const startY = Math.max(20, secRect.top + sy + (i / curCount) * Math.min(340, secRect.height));
+      c.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
+      c.style.opacity = '0';
+      scrollLayer.appendChild(c);
+      cursors.push(c);
+    }
+
+    requestAnimationFrame(() => {
+      cursors.forEach((c) => (c.style.opacity = '1'));
+    });
+
+    batch.forEach((item, idx) => {
+      const r = item.el.getBoundingClientRect();
+      const pad = 4;
+      const fx = Math.max(2, r.left + sx - pad);
+      const fy = Math.max(2, r.top + sy - pad);
+      const fw = Math.min(document.documentElement.scrollWidth - 6, r.width + pad * 2);
+      const fh = r.height + pad * 2;
+
+      const frame = document.createElement('div');
+      frame.className = 'wf-frame abs';
+      frame.style.left = `${fx}px`;
+      frame.style.top = `${fy}px`;
+      frame.style.width = `${fw}px`;
+      frame.style.height = `${fh}px`;
+
+      const tag = document.createElement('span');
+      tag.className = 'wf-tag';
+      tag.style.background = item.color;
+      tag.textContent = item.tag;
+      frame.appendChild(tag);
+
+      if (r.width > 110 && window.innerWidth > 640) {
+        const dim = document.createElement('span');
+        dim.className = 'wf-dim';
+        dim.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
+        frame.appendChild(dim);
+      }
+
+      scrollLayer.appendChild(frame);
+      frames.push(frame);
+
+      const delay = idx * 110;
+      const cur = cursors[idx % cursors.length];
+      setTimeout(() => {
+        frame.classList.add('show');
+        if (cur) {
+          const tx = Math.max(12, Math.min(document.documentElement.scrollWidth - 90, fx + fw * (0.22 + (idx % 3) * 0.24)));
+          const ty = fy + fh * (0.28 + (idx % 2) * 0.34);
+          cur.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        }
+      }, delay);
+
+      setTimeout(() => {
+        frame.classList.add('locked');
+      }, delay + 420);
+    });
+
+    // Cleanly fade & remove section overlay nodes after ~1.6s
+    const totalMs = batch.length * 110 + 900;
+    setTimeout(() => {
+      frames.forEach((f) => f.classList.add('fade-gone'));
+      cursors.forEach((c) => c.classList.add('fade-gone'));
+    }, totalMs);
+    setTimeout(() => {
+      frames.forEach((f) => f.remove());
+      cursors.forEach((c) => c.remove());
+    }, totalMs + 560);
+  }
+
+  // Observe every section on BOTH scroll down AND scroll back up!
+  const secObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const cfg = SECTION_TARGETS.find((t) => entry.target.matches(t.sec));
+          if (cfg) runSectionSwarm(entry.target, cfg);
+        }
+      });
+    },
+    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+  );
+  SECTION_TARGETS.forEach((t) => {
+    const el = document.querySelector(t.sec);
+    if (el) secObs.observe(el);
+  });
 })();

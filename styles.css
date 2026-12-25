@@ -32,6 +32,7 @@ html {
 }
 
 body {
+  position: relative;
   background: var(--bg);
   color: var(--ivory);
   min-height: 100vh;
@@ -1220,6 +1221,32 @@ img { display: block; max-width: 100%; }
 }
 #builder-overlay.fade-out {
   opacity: 0;
+}
+
+/* Scroll-locked swarm overlay (glues bounding boxes & cursors right to scrolled sections!) */
+#scroll-swarm-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  z-index: 175;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wf-frame.abs {
+  position: absolute;
+}
+.wf-frame.abs.fade-gone {
+  opacity: 0 !important;
+  transition: opacity 0.48s ease;
+}
+.swarm-cursor.abs {
+  position: absolute;
+}
+.swarm-cursor.abs.fade-gone {
+  opacity: 0 !important;
+  transition: opacity 0.42s ease;
 }
 
 .wf-frame {
